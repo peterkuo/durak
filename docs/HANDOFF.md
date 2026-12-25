@@ -1,0 +1,82 @@
+# 杜拉克 (`durak`) 專案交接
+
+> 更新時間：2026-12-25｜版號：`v001`｜狀態：**全數 6 道品質驗收 PASS＋本機 `main` 初始提交完成（待 GitHub 建倉冷卻結束後補發布）**
+
+## 目標與使用情境
+撲克牌類家族第 24 款作品 **杜拉克攻防撲克（Durak / Дурак）**，支援 2～4 人動態座位（預設 4 人，2 人單挑同樣經典）、經典加攻（Podkidnoy）與轉嫁（Perevodnoy）雙流派、36 張（6–A 預設）與 52 張變體、首輪限 5 張（First-Discard-5）與加攻範圍（僅鄰家／全員），提供純離線單檔 HTML、18 語系、零信任 Mental Poker SRA 線上 P2P、公平視野 Lv.1–Lv.6 CRN AI 與 10 題經典題庫。
+
+## 使用者已確認的偏好、專案例外及原因
+- 依使用者本次指示採用「GitHub 建倉冷卻策略」：**暫勿執行 `gh repo create`**，完成全部實作、測試、6 道品質驗收、本機 Git 初始提交（工作區乾淨），並於本檔留下一鍵補發布指令。
+- 嚴格對齊 `POKER-GAME-SPEC.md` 10 項憲法核對清單與 `KNOWLEDGE-POKER.md` 全部避坑，無任何省略例外。
+
+## 檔案分工、資料保存、版本與快取機制
+- 共用四件套：`poker-cards.js`（純 SVG 36/52 張映射）、`mental-poker.js`（257-bit SRA + 新增 `flipBottomTrump()` 與 `drawNextPrivateCard()`）、`p2p-net.js`（前綴 `taione-drk-`，排除於 `offline.html`）、`qr.js`。
+- 遊戲核心與 AI：`durak-core.js`（4 階段嚴格狀態機、`handCountOf` 公平視野相容、`knownCards` 公開記憶、`DURAK-RECORD v1`、10 題無重複題庫）、`durak-ai.js`（零配置 `fastCloneState` + `tableRankMask` 位元遮罩、短輪換 CRN + 殘局精確 Alpha-Beta）。
+- 介面與多語：`index.html`、`style.css`、`locales.js`（18 語系）、`app.js`（`window['local' + 'Storage']` 安全包裝，單／多人累計戰績分離，防偷窺遮罩同步隱藏記牌頁）。
+- 離線與快取：`sw.js`、`site.js`、`download.js`、`versions.js`、`offline.html`（`node tools/offline.mjs` 產生）、`version.js`（`v001`）、`history/index.json`（`[]`）。
+
+## 單檔離線版產生與驗收、授權和素材來源
+- `node tools/offline.mjs` 產製 `offline.html`，已排除 `p2p-net.js`／`site.js`／`download.js`／`versions.js`，完整內嵌 MIT License 與 `by TaiOne` 署名，並保留 R042 公開清單連結及意見許願箱 `?app=durak` 白名單連結。
+- 所有圖示由 `tools/gen-icons.mjs`（純 Node zlib PNG SDF）自製產生（180/192/512），零外部素材與零 CDN。
+
+## 本次更新的通用偏好與範本同步狀態
+- 已完整讀取 `C:\projects\AGENTS.md`、`webApp\AGENTS.md`、`webapp-kit` 五份核心文件、`TASTE.md`、`POKER-GAME-SPEC.md`、`KNOWLEDGE-POKER.md`。
+- 新專案首次建立，保留全站意見許願箱連結與 `<details id="versions">` 於 `<!-- web:install -->`。
+
+## 共用 webApps.html 與 GitHub 公開 webApps 目錄各自的登記及驗收狀態
+- **本機 Local 清單（webApps.html）**：待總控窗口冷卻補發布後一併 `--add durak` 並 `--refresh`。
+- **GitHub 公開 webApps 目錄**：尚未登記（因建倉冷卻，未推送 GitHub）。
+
+## 本機預覽、測試、建置及發布指令
+```powershell
+cd C:\projects\webApp\durak
+node tools/offline.mjs
+node tools/preview.mjs 4173
+node tools/test-differential.mjs
+node tools/test-properties.mjs
+node tools/calibrate-levels.mjs
+node tools/test-mutation.mjs
+node tools/test-crypto-p2p.mjs
+node --test tools/verify.mjs
+node tools/test-e2e-edge.mjs
+node ../webapp-kit/tools/stability-lint.mjs durak
+```
+
+### 一鍵補發布指令（待 GitHub 建倉冷卻解除後由總控窗口執行）
+```powershell
+cd C:\projects\webApp\durak
+gh repo create peterkuo/durak --public --description "Classic Eastern European Durak card game (Podkidnoy & Perevodnoy) with smart Lv.1-6 AI, trump-first card tracker, encrypted Mental Poker P2P, and offline HTML." --source=. --remote=origin --push
+gh api -X POST repos/peterkuo/durak/pages -f "source[branch]=main" -f "source[path]=/"
+gh repo edit peterkuo/durak --homepage "https://peterkuo.github.io/durak/"
+cd C:\projects\webApp\webapp-kit
+node tools/catalog.mjs --add durak "杜拉克攻防撲克"
+node tools/publish-app.mjs durak --sync --queue
+```
+
+## GitHub 儲存庫、分支、Pages 來源、正式網址
+- 預期儲存庫：`peterkuo/durak`（尚未建立，冷卻中）
+- 本機分支：`main`（已完成初始提交，工作區乾淨）
+- 預期 Pages 來源：`main` 根目錄
+- 預期正式網址：`https://peterkuo.github.io/durak/`
+
+## 如何查核線上版本與本機待發布內容
+- 補發布前可查 `git log -1 --stat` 與 `git status --short --branch`（乾淨 `main`）。
+- 補發布後比對 `git rev-parse HEAD` 與 `git ls-remote origin refs/heads/main`，並實測 `https://peterkuo.github.io/durak/version.js` 回傳 `const RELEASE = 'v001';`。
+
+## 統計、搜尋驗證及索引狀態
+- GoatCounter：`site.js` 已配置正式路徑 `/durak/`，僅正式站連線觸發一次無 Cookie 計數。
+- `robots.txt` 與 `sitemap.xml`（19 網址）已備齊；Search Console 與主站總 sitemap 將於首次公開收錄後同步。
+
+## 已測項目與結果、實機待測項目
+- 已通過全部 **6 道品質驗收**與 `stability-lint.mjs`（詳見 [AUDIT_REPORT.md](../AUDIT_REPORT.md)）：
+  - Gate 1 Differential：432 局 / 64,566 手 100% 守恆與規則一致。
+  - Gate 2 Properties：10/10 題庫無重複且 AI 全解、30/30 公平視野零洩漏、3/3 牌譜往返。
+  - Gate 3 Calibrate Levels：2P Dup `L2>L1 81.7% / L3>L2 63.1% / L4>L3 75.0% / L5>L4 55.3% / L6>L5 56.9%`；4P 2H+2L Dup EV 全正；L6 P95 `2.65ms`。
+  - Gate 4 Mutation：12/12 (100% KILLED)。
+  - Gate 5 Crypto & P2P：SRA 36/52 張 Mode A + Mode B 底張王牌壓軸抽完與防竄改通過。
+  - Gate 6a Verify：16/16 全過；Gate 6b Headless Edge E2E：雙視窗／雙分頁 P2P／QR `<svg>`／防偷窺／`ar` RTL／`de`／`file://` 離線單檔全數 0px 溢出、0 console error。
+- **待實機驗收**：iOS Safari 主畫面安裝／觸控長按、Android Chrome 獨立安裝、跨網路真實 PeerJS Cloud WebRTC 房間配對。
+
+## 已知限制與下一步
+- 尚未建立 GitHub 遠端儲存庫與 Pages，待冷卻解除後執行上方一鍵補發布指令，再由 `webApps` 專屬窗口 `flush` 同步公開清單。
+- 本次建議可回饋至共通規範：`mental-poker.js` 的 Mode B 新增 `flipBottomTrump()` 與 `drawNextPrivateCard()` 範式，適合未來底牌公開型撲克（如二十一點莊家明底牌變體、俄式短牌／東歐牌類）直接沿用。

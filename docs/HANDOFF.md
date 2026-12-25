@@ -80,3 +80,9 @@ node tools/publish-app.mjs durak --sync --queue
 ## 已知限制與下一步
 - 尚未建立 GitHub 遠端儲存庫與 Pages，待冷卻解除後執行上方一鍵補發布指令，再由 `webApps` 專屬窗口 `flush` 同步公開清單。
 - 本次建議可回饋至共通規範：`mental-poker.js` 的 Mode B 新增 `flipBottomTrump()` 與 `drawNextPrivateCard()` 範式，適合未來底牌公開型撲克（如二十一點莊家明底牌變體、俄式短牌／東歐牌類）直接沿用。
+
+## 補推與公開上架紀錄（2026-12-26）
+- **GitHub 儲存庫**：[peterkuo/durak](https://github.com/peterkuo/durak)（public，`main`）
+- **正式網址 / Pages**：[https://peterkuo.github.io/durak/](https://peterkuo.github.io/durak/)（`main` / `/` 已啟用）
+- **交付版本**：`v001`（程式提交 `b2cda9af20cca74b8969d2270b23ddc13ebec731`，純交接紀錄不升版）
+- **公開目錄佇列**：已投遞進 `webapp-kit` `directory-queue`，待全批補推完成後合批同步至 `webApps`。

@@ -1,6 +1,6 @@
 # 杜拉克 (`durak`) 專案交接
 
-> 更新時間：2026-12-25｜版號：`v001`｜狀態：**全數 6 道品質驗收 PASS＋本機 `main` 初始提交完成（待 GitHub 建倉冷卻結束後補發布）**
+> 更新時間：2026-12-26｜版號：`v002`｜狀態：**依 `docs/REVIEW.md` 完成 Top 3 與關鍵 Bug 修繕＋全套自動化驗收 PASS**
 
 ## 目標與使用情境
 撲克牌類家族第 24 款作品 **杜拉克攻防撲克（Durak / Дурак）**，支援 2～4 人動態座位（預設 4 人，2 人單挑同樣經典）、經典加攻（Podkidnoy）與轉嫁（Perevodnoy）雙流派、36 張（6–A 預設）與 52 張變體、首輪限 5 張（First-Discard-5）與加攻範圍（僅鄰家／全員），提供純離線單檔 HTML、18 語系、零信任 Mental Poker SRA 線上 P2P、公平視野 Lv.1–Lv.6 CRN AI 與 10 題經典題庫。
@@ -103,3 +103,17 @@ node tools/publish-app.mjs durak --sync --queue
   - `node C:\projects\webApp\webapp-kit\tools\stability-lint.mjs C:\projects\webApp\durak`：`PASS stability-lint durak: 0 error(s), 0 warn(s)`
   - 既有家族測試回歸：`test-differential.mjs`（432 局 / 64,566 手）、`test-properties.mjs`（10/10 題庫 / 30/30 公平視野）、`test-mutation.mjs`（12/12 KILLED）、`test-crypto-p2p.mjs`、`test-e2e-edge.mjs`（雙分頁 P2P / 桌機手機 / RTL / `file://` 0 error）全數通過。
 - `[KNOWN_BUGS_CANDIDATE]` [P2P 廣播未入座回退與單一重連計時器覆寫] `broadcastStateSync` 對未在 `peerSeatMap` 的連線不可預設回退至 `seat 1`（應跳過非整數／負座位），否則會將 1 號位私密手牌外洩給滿員額外連線；且多人房 `reconnectTimer` 必須改用 `Map(peerId -> timer)` 避免後斷線者覆寫前一位的逾時控制權。
+
+## REVIEW.md 修繕升級紀錄（v002，2026-12-26）
+- **版號**：`v001` → `v002`（已重建 `offline.html`）
+- **核心修繕項目**：
+  1. **P2P 房客／離房脫同步修復與進房體驗**：禁用 P2P 房客與觀戰者的 `↺ New`（`#newRoundBtn` / `#mNewBtn` / `#resultNextBtn`）並加 Toast 提示；修復 `#leaveToAiBtn` / `#disconnectBtn` 在房客或脫敏牌庫狀態離房時會拿 `-1` 脫敏快照繼續執行的問題（自動重開乾淨單人局）；`?room=XXXX` 進房改呈現 `renderConnectingState()` 連線中狀態，不再先發一盤假牌；`#modeDialog` 切換至 P2P 時隱藏 `#applyModeBtn` 防誤觸覆蓋房間；誠實化 `#cryptoBadge` 與 `#p2pCryptoNote` 文案為「房主 SRA 洗牌 · 可驗」。
+  2. **手機端（`≤959px`）底部動作列瘦身與 44px 觸控熱區**：將 `.mobile-quick-bar` 上移至牌桌頂部並提升高度至 `44px`；移除 `.hand-actions` 重複的 `#hintBtn`（整併至 `◎ Eval` 並自動高亮手牌提示條）與 `#clearSelBtn`（改為點擊手牌空白處取消選牌），底部手牌區只留 1 排主要動作（最多 4 顆、`≥44px`）＋ 1 排系統分頁，同時白話化規則標籤（`Throw-in` / `Transfer`）。
+  3. **兩步直覺擋牌與防誤觸（R098 / R099）**：`defend` 階段選取可擋手牌後點擊 `.pair-slot.unbeaten` 直接蓋牌（並加 `.can-beat-selected` 綠框回饋）；局中點擊 `↺ New` 加入 3.5 秒二次點擊防誤觸確認；`#resetScoreBtn` 歸零計分板改提供 5 秒內 Top Layer Toast 復原（Undo）按鈕。
+- **測試與驗收結果（全數 PASS）**：
+  - `node tools/offline.mjs`：重建 `offline.html` PASS
+  - `node --test tools/verify.mjs`：16/16 pass
+  - `node C:\projects\webApp\webapp-kit\tools\stability-lint.mjs durak`：0 error(s), 0 warn(s)
+  - `node tools/state-test.mjs`：1000 games, 0 errors
+  - `node tools/test-e2e-edge.mjs`：desktop(1280x800)=0px, mobile(390x844)=0px, P2P dual-tab, RTL/de=0px, offline-file, 0 errors
+  - `node C:\projects\webApp\webapp-kit\tools\stability-smoke.mjs durak`：5/5 gates PASS

@@ -257,6 +257,10 @@ html[data-felt="linen"] .center-arena { background: rgba(255, 255, 255, 0.30); }
   border-color: var(--gold); background: rgba(229, 184, 85, 0.16);
   box-shadow: 0 0 0 2px rgba(229, 184, 85, 0.35);
 }
+.pair-slot.unbeaten.can-beat-selected {
+  border-color: #6bd395; background: rgba(107, 211, 149, 0.18);
+  box-shadow: 0 0 0 2px rgba(107, 211, 149, 0.4);
+}
 .pair-card-atk { position: relative; width: 64px; height: 92px; z-index: 1; }
 .pair-card-def {
   position: absolute; width: 64px; height: 92px; top: 26px; left: 10px; z-index: 2;
@@ -332,11 +336,11 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
 .act-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .act-btn.large { min-height: 52px; padding: 0 24px; font-size: 1rem; }
 
-.mobile-quick-bar { display: none; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-top: 2px; }
+.mobile-quick-bar { display: none; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin: 0; flex-shrink: 0; }
 .mq-btn {
-  min-height: 36px; padding: 0 4px; border-radius: 8px;
+  min-height: 44px; padding: 0 6px; border-radius: 9px;
   border: 1px solid var(--felt-border); background: var(--felt-chip); color: var(--felt-ink);
-  font-size: 0.72rem; font-weight: 700; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-size: 0.76rem; font-weight: 700; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .mq-btn[aria-pressed="true"] { background: #e9f2ec; color: #1f3b2f; border-color: #86cca0; }
 .mq-btn:disabled { opacity: 0.4; cursor: not-allowed; }
@@ -578,6 +582,13 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28); pointer-events: none;
   max-width: calc(100vw - 24px); text-align: center;
 }
+.app-toast.has-action {
+  pointer-events: auto; display: inline-flex; align-items: center; gap: 10px; padding: 6px 10px 6px 14px;
+}
+.toast-undo-btn {
+  min-height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid rgba(251, 249, 244, 0.35);
+  background: var(--gold); color: #241f14; font-size: 0.78rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+}
 
 /* Mobile <= 959px: Full-Viewport Table + 4 Lightweight Bottom Tabs (0px horizontal overflow) */
 @media (max-width: 959px) {
@@ -646,8 +657,8 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
   .card-btn.tight { margin-left: -20px; }
   .card-btn.selected { transform: translateY(-10px); }
 
-  .hand-actions { gap: 4px; flex-wrap: nowrap; }
-  .act-btn { padding: 0 6px; font-size: 0.74rem; flex: 1 1 0; min-height: 40px; }
+  .hand-actions { gap: 5px; flex-wrap: nowrap; }
+  .act-btn { padding: 0 8px; font-size: 0.8rem; flex: 1 1 0; min-height: 44px; }
   .rules-grid, .seat-config-box, .puzzle-list { grid-template-columns: minmax(0, 1fr); }
   .side-toolbar { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1fr); }
   .tool-btn { font-size: 0.72rem; padding: 0 4px; }

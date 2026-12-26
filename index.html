@@ -36,7 +36,7 @@
       <div class="brand-row">
         <h1 id="appTitle" class="app-title" data-text="appTitle">Durak</h1>
         <span id="modeBadge" class="mode-badge" data-text="modeSolo">Solo vs AI</span>
-        <span id="version" class="version-tag" dir="ltr">v001 by TaiOne</span>
+        <span id="version" class="version-tag" dir="ltr">v002 by TaiOne</span>
       </div>
       <div class="top-controls">
         <select id="levelSelect" class="ctrl-select level-select" aria-label="AI Difficulty"></select>
@@ -59,7 +59,7 @@
           <!-- Compact Table Status Strip -->
           <div class="table-meta-bar">
             <div class="meta-left">
-              <span id="ruleTag" class="rule-tag">36 · Podkidnoy</span>
+              <span id="ruleTag" class="rule-tag">36 · Throw-in</span>
               <span id="capBadge" class="cap-badge" dir="ltr">0/5</span>
             </div>
             <div class="meta-right">
@@ -67,6 +67,14 @@
               <span id="hostAiBadge" class="host-ai-badge" hidden></span>
               <button id="showResultChip" type="button" class="mini-btn chip-result" hidden data-text="viewResult">Result</button>
             </div>
+          </div>
+
+          <!-- Mobile-only quick toolbar (top of table to keep bottom clean) -->
+          <div class="mobile-quick-bar" aria-label="Quick actions">
+            <button id="mUndoBtn" type="button" class="mq-btn" data-text="undoShort">↶ Undo</button>
+            <button id="mEvalBtn" type="button" class="mq-btn" aria-pressed="false" data-text="evalBtn">◎ Eval</button>
+            <button id="mNewBtn" type="button" class="mq-btn" data-text="newRound">↺ New</button>
+            <button id="mModeBtn" type="button" class="mq-btn" data-text="modeMenu">☰ Mode</button>
           </div>
 
           <!-- Dynamic Opponent Seats (2-4 Players) -->
@@ -122,17 +130,7 @@
               <button id="primaryActionBtn" type="button" class="act-btn primary" data-text="playBtn">Attack</button>
               <button id="secondaryActionBtn" type="button" class="act-btn warn" data-text="takeBtn">Take All</button>
               <button id="transferBtn" type="button" class="act-btn accent-opt" hidden data-text="transferBtn">Transfer</button>
-              <button id="hintBtn" type="button" class="act-btn" data-text="hint">Hint</button>
               <button id="sortBtn" type="button" class="act-btn" data-text="sortRank">Sort</button>
-              <button id="clearSelBtn" type="button" class="act-btn subtle" data-text="deselect">Clear</button>
-            </div>
-
-            <!-- Mobile-only quick toolbar -->
-            <div class="mobile-quick-bar" aria-label="Quick actions">
-              <button id="mUndoBtn" type="button" class="mq-btn" data-text="undoShort">↶ Undo</button>
-              <button id="mEvalBtn" type="button" class="mq-btn" aria-pressed="false" data-text="evalBtn">◎ Eval</button>
-              <button id="mNewBtn" type="button" class="mq-btn" data-text="newRound">↺ New</button>
-              <button id="mModeBtn" type="button" class="mq-btn" data-text="modeMenu">☰ Mode</button>
             </div>
           </div>
 
@@ -289,7 +287,7 @@
           </select>
         </div>
         <div id="p2pLobbyBox" class="p2p-box" hidden>
-          <p class="hint-note" data-text="p2pCryptoNote">Zero-trust Mental Poker (SRA) deals hands + reveals bottom trump card publicly + refills privately.</p>
+          <p class="hint-note" data-text="p2pCryptoNote">Host shuffles with SRA (257-bit) and generates a verifiable proof bundle; hands sync per seat over P2P.</p>
           <div class="p2p-row">
             <button id="createRoomBtn" type="button" class="act-btn primary" data-text="createRoom">Create Room</button>
             <input id="joinRoomInput" class="text-input room-input" type="text" maxlength="4" placeholder="ABCD" aria-label="Room code">
@@ -469,7 +467,7 @@
       <footer class="help-footer">
         <p data-text="author"></p>
         <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
-        <a id="feedbackLink" class="more-apps-link" href="https://peterkuo.github.io/webApps/feedback/?app=durak&amp;v=v001&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedbackLink">Report an issue / feedback</a>
+        <a id="feedbackLink" class="more-apps-link" href="https://peterkuo.github.io/webApps/feedback/?app=durak&amp;v=v002&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedbackLink">Report an issue / feedback</a>
         <a id="moreAppsLink" class="more-apps-link" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">Explore other apps by TaiOne ↗</a>
       </footer>
     </div>

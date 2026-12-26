@@ -136,18 +136,38 @@ try {
     moreAppsHref: document.getElementById('moreAppsLink')?.href,
     feedbackHref: document.getElementById('feedbackLink')?.href,
     cells: document.querySelectorAll('#deckMatrix .dm-cell').length,
-    firstSuitIsTrump: document.querySelector('#deckMatrix .dm-suit')?.classList.contains('is-trump-row')
+    firstSuitIsTrump: document.querySelector('#deckMatrix .dm-suit')?.classList.contains('is-trump-row'),
+    paneTop: document.querySelector('.pane-table').getBoundingClientRect().top,
+    paneRight: document.querySelector('.pane-table').getBoundingClientRect().right,
+    topbarTop: document.querySelector('.topbar').getBoundingClientRect().top,
+    topbarLeft: document.querySelector('.topbar').getBoundingClientRect().left,
+    sideWidth: document.getElementById('paneSide').getBoundingClientRect().width,
+    handCardW: document.querySelector('#playerHand .card-btn')?.getBoundingClientRect().width || 0,
+    selfText: document.getElementById('seatSelf')?.textContent || '',
+    scoreboardText: document.getElementById('scoreboardGrid')?.textContent || '',
+    evalTagName: document.getElementById('evalStatusTag')?.tagName || '',
+    modeBadgeTagName: document.getElementById('modeBadge')?.tagName || '',
+    pcardPointerEvents: getComputedStyle(document.querySelector('#playerHand .pcard-svg')).pointerEvents
   })`);
   assert.equal(dInfo.lang, 'zh-TW');
   assert.match(dInfo.version, /^v\d{3,} by TaiOne$/);
   assert.equal(dInfo.overflow, false, 'Desktop horizontal overflow!');
   assert.equal(dInfo.hasSide, true);
   assert.equal(dInfo.mobileTabsHidden, true);
+  assert.ok(Math.abs(dInfo.paneTop - dInfo.topbarTop) <= 4, `Desktop left table must align top with right sidebar (paneTop=${dInfo.paneTop}, topbarTop=${dInfo.topbarTop})`);
+  assert.ok(dInfo.paneRight <= dInfo.topbarLeft + 1, `Desktop topbar must live inside right column (paneRight=${dInfo.paneRight}, topbarLeft=${dInfo.topbarLeft})`);
+  assert.ok(dInfo.sideWidth >= 306 && dInfo.sideWidth <= 346, `Desktop sidebar width out of range: ${dInfo.sideWidth}`);
+  assert.ok(dInfo.handCardW >= 90, `Desktop hand cards should scale up generously (got ${dInfo.handCardW}px)`);
   assert.equal(dInfo.handSvg, 6, 'Durak deals 6 cards');
   assert.equal(dInfo.oppCount, 3, 'Default 4P table shows 3 opponents');
   assert.equal(dInfo.trumpSvg, 1, 'Horizontal bottom trump card SVG must render');
   assert.equal(dInfo.cells, 36, 'Default 36-card tracker matrix must have 36 cells');
   assert.equal(dInfo.firstSuitIsTrump, true, 'Trump suit row must be pinned on top!');
+  assert.match(dInfo.selfText, /玩家 1（你）/, 'Self seat label must include seat number + (你)');
+  assert.match(dInfo.scoreboardText, /玩家 1（你）/, 'Scoreboard must include seat number + (你)');
+  assert.equal(dInfo.evalTagName, 'BUTTON', 'Eval status pill must be an interactive <button>');
+  assert.equal(dInfo.modeBadgeTagName, 'BUTTON', 'Mode badge must be an interactive <button>');
+  assert.equal(dInfo.pcardPointerEvents, 'none', 'Card SVG must use pointer-events: none');
   assert.match(dInfo.undoText, /悔棋/);
   assert.match(dInfo.fwdText, /前進/);
   assert.doesNotMatch(dInfo.fwdText, /重做/);
@@ -159,10 +179,29 @@ try {
   await wait(220);
   const evalCheck = await desk.client.eval(`({
     sideTab: document.getElementById('paneSide').dataset.sideTab,
-    pressed: document.getElementById('evalToggleBtn').getAttribute('aria-pressed')
+    pressed: document.getElementById('evalToggleBtn').getAttribute('aria-pressed'),
+    pillPressed: document.getElementById('evalStatusTag').getAttribute('aria-pressed'),
+    pillText: document.getElementById('evalStatusTag').textContent
   })`);
   assert.equal(evalCheck.sideTab, 'eval', '◎ Eval must auto-switch desktop right pane to eval tab');
   assert.equal(evalCheck.pressed, 'true');
+  assert.equal(evalCheck.pillPressed, 'true');
+  assert.match(evalCheck.pillText, /開啟中/);
+
+  // Eval status pill must toggle eval OFF and back ON (no false affordance!)
+  await desk.client.eval(`document.getElementById('evalStatusTag').click()`);
+  await wait(120);
+  const evalOff = await desk.client.eval(`({
+    btnPressed: document.getElementById('evalToggleBtn').getAttribute('aria-pressed'),
+    pillPressed: document.getElementById('evalStatusTag').getAttribute('aria-pressed'),
+    pillText: document.getElementById('evalStatusTag').textContent
+  })`);
+  assert.equal(evalOff.btnPressed, 'false');
+  assert.equal(evalOff.pillPressed, 'false');
+  assert.match(evalOff.pillText, /已關閉/);
+  await desk.client.eval(`document.getElementById('evalStatusTag').click()`);
+  await wait(120);
+  assert.equal(await desk.client.eval(`document.getElementById('evalStatusTag').getAttribute('aria-pressed')`), 'true');
 
   // Share dialog QR <svg> check
   await desk.client.eval(`document.getElementById('shareBtn').click()`);
@@ -176,9 +215,23 @@ try {
   assert.equal(qrCheck.ok, true, 'QR <svg> must render visibly');
   await desk.client.eval(`document.getElementById('shareDialog').close()`);
 
-  // Puzzle p4 (Perevodnoy Transfer) -> verify Transfer button appears & transfers!
+  // Puzzle p4 (Perevodnoy Transfer) -> verify hit-testing, Transfer button appears & transfers!
   await desk.client.eval(`window.DurakApp.loadPuzzle('p4-transfer-counter')`);
   await wait(180);
+  const hitTest = await desk.client.eval(`(() => {
+    const slot = document.querySelector('.pair-slot.unbeaten');
+    const cardBtn = document.querySelector('#playerHand .card-btn');
+    const sr = slot.getBoundingClientRect();
+    const cr = cardBtn.getBoundingClientRect();
+    const hitSlot = document.elementFromPoint(sr.left + sr.width / 2, sr.top + sr.height * 0.45);
+    const hitCard = document.elementFromPoint(cr.left + cr.width / 2, cr.top + cr.height * 0.7);
+    return {
+      slotOk: hitSlot === slot,
+      cardOk: hitCard === cardBtn
+    };
+  })()`);
+  assert.equal(hitTest.slotOk, true, 'Unbeaten attack pair slot must be cleanly hit-testable');
+  assert.equal(hitTest.cardOk, true, 'Player hand card button must be cleanly hit-testable');
   const trVis = await desk.client.eval(`({
     hidden: document.getElementById('transferBtn').hidden,
     disabled: document.getElementById('transferBtn').disabled
@@ -188,6 +241,51 @@ try {
   await desk.client.eval(`document.getElementById('transferBtn').click()`);
   await wait(180);
   assert.ok((await desk.client.eval(`window.DurakApp.getState().undoCount`)) >= 1);
+
+  // Move log must label player seat consistently
+  assert.match(await desk.client.eval(`document.getElementById('moveLog').textContent`), /玩家 1（你）/);
+
+  // Puzzle p8 (1-move finish) -> test roundResult overlay × close button & seat label
+  await desk.client.eval(`window.DurakApp.loadPuzzle('p8-endgame-win')`);
+  await wait(180);
+  await desk.client.eval(`document.querySelector('#playerHand .card-btn').click()`);
+  await wait(80);
+  await desk.client.eval(`document.getElementById('primaryActionBtn').click()`);
+  await wait(220);
+  const resOpen = await desk.client.eval(`({
+    hidden: document.getElementById('roundResult').hidden,
+    scoresText: document.getElementById('resultScores').textContent,
+    showdownText: document.getElementById('showdownHands').textContent,
+    hasCloseBtn: !!document.getElementById('resultCloseBtn')
+  })`);
+  assert.equal(resOpen.hidden, false, 'Finishing p8 must show roundResult overlay');
+  assert.equal(resOpen.hasCloseBtn, true, 'roundResult overlay must have × close button');
+  assert.match(resOpen.scoresText, /玩家 1（你）/);
+  assert.match(resOpen.showdownText, /玩家 1（你）/);
+  await desk.client.eval(`document.getElementById('resultCloseBtn').click()`);
+  await wait(120);
+  const resClosed = await desk.client.eval(`({
+    hidden: document.getElementById('roundResult').hidden,
+    chipHidden: document.getElementById('showResultChip').hidden
+  })`);
+  assert.equal(resClosed.hidden, true, 'Clicking × must close roundResult overlay');
+  assert.equal(resClosed.chipHidden, false, 'Reopen Result chip must remain visible');
+  await desk.client.eval(`document.getElementById('showResultChip').click()`);
+  await wait(100);
+  assert.equal(await desk.client.eval(`document.getElementById('roundResult').hidden`), false);
+  await desk.client.eval(`document.getElementById('resultCloseBtn').click()`);
+  await wait(100);
+
+  // Check beaten pair slots ignore pointer events (p9 has 4 beaten pairs)
+  await desk.client.eval(`window.DurakApp.loadPuzzle('p9-first-five-cap')`);
+  await wait(150);
+  assert.equal(await desk.client.eval(`getComputedStyle(document.querySelector('.pair-slot')).pointerEvents`), 'none', 'Beaten pair slots must have pointer-events: none');
+
+  // Re-load p4 for undo/fwd/io tests cleanly
+  await desk.client.eval(`window.DurakApp.loadPuzzle('p4-transfer-counter')`);
+  await wait(120);
+  await desk.client.eval(`document.getElementById('transferBtn').click()`);
+  await wait(120);
 
   // Undo -> Forward symmetry
   await desk.client.eval(`document.getElementById('undoBtn').click()`);
@@ -229,11 +327,12 @@ try {
   await wait(120);
   assert.equal(await desk.client.eval(`document.querySelectorAll('#deckMatrix .dm-cell').length`), 36);
 
-  // 2P & 52-card matrix check
+  // 2P & 52-card matrix check (ensure 0px desktop overflow even with 13-col tracker in right column)
   await desk.client.eval(`window.DurakApp.setModeConfig({ mode: 'solo', rules: { playerCount: 2, deckSize: 52, variant: 'perevodnoy', firstDiscard5: false } })`);
   await wait(200);
   assert.equal(await desk.client.eval(`document.querySelectorAll('#oppSeats .seat-chip').length`), 1);
   assert.equal(await desk.client.eval(`document.querySelectorAll('#deckMatrix .dm-cell').length`), 52);
+  assert.equal(await desk.client.eval(`document.documentElement.scrollWidth > window.innerWidth + 1`), false, 'Desktop 52-card tracker overflow!');
 
   // ---- 2. Mobile 390x844 full-viewport + 4 tabs keep selected card + 0px overflow ----
   const mob = await openTab(url + '?lang=zh-TW');
@@ -243,6 +342,7 @@ try {
   const mOv0 = await mob.client.eval(`document.documentElement.scrollWidth - window.innerWidth`);
   assert.ok(mOv0 <= 0, `Mobile table overflow: ${mOv0}px`);
   assert.equal(await mob.client.eval(`getComputedStyle(document.querySelector('.mobile-quick-bar')).display !== 'none'`), true);
+  assert.ok(await mob.client.eval(`document.querySelector('.topbar').getBoundingClientRect().bottom <= document.querySelector('.pane-table').getBoundingClientRect().top + 6`), 'Mobile topbar must stay above table');
 
   // Load puzzle so seat 0 is guaranteed active human turn
   await mob.client.eval(`window.DurakApp.loadPuzzle('p3-pair-throwin')`);
@@ -300,7 +400,7 @@ try {
   assert.equal(await off.client.eval(`document.querySelectorAll('#playerHand svg.pcard-svg').length`), 6);
 
   assert.equal(errors.length, 0, 'Browser errors:\n' + errors.join('\n'));
-  console.log(`PASS e2e-edge: desktop(1280x800)=0px, mobile(390x844)=${mOv0}px, 2P/52C=OK, pass&play-curtain-hides-tracker=OK, transfer-btn=OK, qr-svg=${qrCheck.w}x${qrCheck.h}, undo/fwd/io=OK, p2p-dual-tab=OK, ar-rtl/de=0px, offline-file=OK, errors=0`);
+  console.log(`PASS e2e-edge: desktop(1280x800,card=${Math.round(dInfo.handCardW)}px,side=${Math.round(dInfo.sideWidth)}px)=0px, mobile(390x844)=${mOv0}px, seat-label=OK, hit-test=OK, eval-pill-toggle=OK, result-close=OK, 2P/52C=OK, pass&play-curtain-hides-tracker=OK, transfer-btn=OK, qr-svg=${qrCheck.w}x${qrCheck.h}, undo/fwd/io=OK, p2p-dual-tab=OK, ar-rtl/de=0px, offline-file=OK, errors=0`);
 } catch (err) {
   console.error('FAIL e2e-edge:', err);
   process.exitCode = 1;

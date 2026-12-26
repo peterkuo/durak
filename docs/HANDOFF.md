@@ -117,3 +117,14 @@ node tools/publish-app.mjs durak --sync --queue
   - `node tools/state-test.mjs`：1000 games, 0 errors
   - `node tools/test-e2e-edge.mjs`：desktop(1280x800)=0px, mobile(390x844)=0px, P2P dual-tab, RTL/de=0px, offline-file, 0 errors
   - `node C:\projects\webApp\webapp-kit\tools\stability-smoke.mjs durak`：5/5 gates PASS
+
+## UI / Layout 規範對齊紀錄（POKER-GAME-SPEC.md，2026-12-27）
+- **桌機 >= 960px 左側 100% 全滿屏大牌桌**：採 `tripeaks-solitaire` 範本 CSS Grid ＋ `.workspace { display: contents; }` 將 `.topbar` 收進右側欄（`308px–344px`）最上方，左側牌桌從頂到底全滿屏；依視窗可用寬高以 `min(clamp(...), ...vh)` 自適應放大牌面（1280×800 下手牌寬 `110px`、配對牌與底張王牌同步放大），右欄 52 張 13 欄記牌矩陣與計分板 2×2 網格 0px 溢出；手機 `390×844` 維持精簡頂列＋滿版牌桌＋底部 4 分頁。
+- **座位與玩家身份一致標示**：新增 `seatYouLabeled`（18 語系完整支援），`seatDisplayName()` 於牌桌座位、計分板、出牌紀錄、結算明細、攤牌與已知明牌清單一致標示玩家座位編號（例：`玩家 1（你）` / `Player 1 (You)` / `プレイヤー 1（あなた）` / `Игрок 1 (Вы)`，P2P 客端對應實際座位），告別對手標編號而玩家只寫「你」。
+- **Pointer-Events 隔離與座標 Hit-Test**：`.pcard-svg`、`.pair-slot`（已蓋畢）、`.pair-card-atk`、`.pair-card-def`、`.pair-idx-badge`、牌庫與棄牌裝飾設 `pointer-events: none`，僅未蓋畢 `.pair-slot.unbeaten` 維持 `pointer-events: auto`；E2E 以 `document.elementFromPoint(x, y)` 驗證攻牌槽與手牌按鈕可直接命中。
+- **消滅偽按鈕與結算彈窗 × 關閉鍵**：`#evalStatusTag` 由 `<span>` 改為真正可點擊切換的 `<button type="button" aria-pressed>`（同步切換評估開關、文字與樣式）；`#modeBadge` 改為 `<button type="button">` 可開啟模式視窗；`#roundResult .result-card` 新增低調 `×` 關閉鍵（`#resultCloseBtn`，支援 RTL `inset-inline-end`），可先關閉彈窗檢視牌面再由 `#showResultChip` 重開。
+- **驗證與交付結果（全 PASS）**：
+  - `node tools/offline.mjs`：已重建 `offline.html`
+  - `node --test tools/verify.mjs`：16/16 pass
+  - `node C:\projects\webApp\webapp-kit\tools\stability-lint.mjs C:\projects\webApp\durak`：0 error(s), 0 warn(s)
+  - `node tools/test-e2e-edge.mjs`：`desktop(1280x800,card=110px,side=344px)=0px, mobile(390x844)=0px, seat-label=OK, hit-test=OK, eval-pill-toggle=OK, result-close=OK, 2P/52C=OK, pass&play-curtain-hides-tracker=OK, transfer-btn=OK, qr-svg=184x184, undo/fwd/io=OK, p2p-dual-tab=OK, ar-rtl/de=0px, offline-file=OK, errors=0`

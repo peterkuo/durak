@@ -200,9 +200,14 @@
   function seatDisplayName(seat) {
     if (seat < 0 || !state) return '';
     const cfg = seats[seat] || { type: 'ai', aiLevel: prefs.aiLevel };
-    if (appMode === 'solo' && seat === 0) return tr('seatYou');
-    if (appMode === 'p2p' && !isSpectator && seat === myPeerSeat) return tr('seatYou');
-    if (cfg.type === 'human') return tr('seatPlayer') + ' ' + (seat + 1);
+    const seatLabel = tr('seatPlayer') + ' ' + (seat + 1);
+    if (appMode === 'solo' && seat === 0) {
+      return tr('seatYouLabeled', { name: seatLabel, you: tr('seatYou') });
+    }
+    if (appMode === 'p2p' && !isSpectator && seat === myPeerSeat) {
+      return tr('seatYouLabeled', { name: seatLabel, you: tr('seatYou') });
+    }
+    if (cfg.type === 'human') return seatLabel;
     return tr('seatAi') + ' ' + (seat + 1) + ' (L' + (cfg.aiLevel || prefs.aiLevel) + ')';
   }
 
@@ -264,6 +269,9 @@
 
     const sortBtn = document.getElementById('sortBtn');
     if (sortBtn) sortBtn.textContent = prefs.sortMode === 'rank' ? tr('sortRank') : tr('sortSuit');
+
+    const resCloseBtn = document.getElementById('resultCloseBtn');
+    if (resCloseBtn) resCloseBtn.setAttribute('aria-label', tr('close'));
 
     renderAll();
   }
@@ -1283,6 +1291,7 @@
 
     tag.textContent = evalEnabled ? tr('evalOn') : tr('evalOff');
     tag.className = 'status-pill' + (evalEnabled ? ' on' : '');
+    tag.setAttribute('aria-pressed', evalEnabled ? 'true' : 'false');
     body.replaceChildren();
 
     if (!evalEnabled) {
@@ -2027,10 +2036,15 @@
     document.getElementById('redoBtn').addEventListener('click', performForward);
     document.getElementById('evalToggleBtn').addEventListener('click', toggleEval);
     document.getElementById('mEvalBtn').addEventListener('click', toggleEval);
+    document.getElementById('evalStatusTag').addEventListener('click', toggleEval);
     document.getElementById('newRoundBtn').addEventListener('click', requestNewRound);
     document.getElementById('mNewBtn').addEventListener('click', requestNewRound);
     document.getElementById('resultNextBtn').addEventListener('click', requestNewRound);
     document.getElementById('resultReplayBtn').addEventListener('click', () => {
+      resultDismissed = true;
+      renderAll();
+    });
+    document.getElementById('resultCloseBtn').addEventListener('click', () => {
       resultDismissed = true;
       renderAll();
     });
@@ -2040,6 +2054,7 @@
     });
     document.getElementById('modeBtn').addEventListener('click', openModeDialog);
     document.getElementById('mModeBtn').addEventListener('click', openModeDialog);
+    document.getElementById('modeBadge').addEventListener('click', openModeDialog);
     document.getElementById('applyModeBtn').addEventListener('click', applyModeFromDialog);
 
     document.getElementById('resetScoreBtn').addEventListener('click', () => {

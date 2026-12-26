@@ -106,9 +106,11 @@ button, select, input, textarea { font: inherit; color: inherit; }
 .brand-row { display: flex; align-items: baseline; gap: 8px; min-width: 0; flex-wrap: nowrap; overflow: hidden; }
 .app-title { margin: 0; font-size: 1.08rem; font-weight: 700; white-space: nowrap; letter-spacing: -0.01em; }
 .mode-badge {
-  font-size: 0.72rem; font-weight: 600; padding: 2px 7px; border-radius: 999px;
+  font-size: 0.72rem; font-weight: 700; padding: 3px 8px; min-height: 24px; border-radius: 999px;
   background: var(--surface-2); color: var(--accent); border: 1px solid var(--line); white-space: nowrap;
+  cursor: pointer; line-height: 1.2;
 }
+.mode-badge:hover { background: var(--surface); border-color: var(--accent); }
 .version-tag { font-size: 0.74rem; color: var(--muted); white-space: nowrap; user-select: text; cursor: text; }
 .top-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 .ctrl-select {
@@ -124,11 +126,11 @@ button, select, input, textarea { font: inherit; color: inherit; }
 }
 .icon-btn:hover { background: var(--surface-2); }
 
-/* Desktop Dual-Pane Single-Page Workspace */
+/* Desktop Dual-Pane Single-Page Workspace (base container) */
 .workspace {
   flex: 1; min-height: 0;
-  display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(340px, 1fr);
-  gap: 10px; padding: 8px 10px 10px; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(308px, 344px);
+  gap: 8px; padding: 8px 10px 10px; overflow: hidden;
 }
 .pane-table { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
 .table-felt {
@@ -207,6 +209,7 @@ html[data-felt="linen"] .center-arena { background: rgba(255, 255, 255, 0.30); }
   position: absolute; left: 26px; top: 50%; width: 52px; height: 74px;
   transform: translateY(-50%) rotate(90deg); transform-origin: center;
   border-radius: 7px; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+  pointer-events: none;
 }
 .trump-under-card.empty-suit {
   transform: translateY(-50%) rotate(0deg); left: 6px;
@@ -217,6 +220,7 @@ html[data-felt="linen"] .center-arena { background: rgba(255, 255, 255, 0.30); }
 .stock-stack {
   position: relative; z-index: 2; width: 52px; height: 74px;
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  pointer-events: none;
 }
 .stock-stack.empty { opacity: 0.25; }
 .stock-back {
@@ -242,6 +246,7 @@ html[data-felt="linen"] .center-arena { background: rgba(255, 255, 255, 0.30); }
 .discard-stack {
   position: relative; width: 48px; height: 68px;
   display: flex; align-items: center; justify-content: center;
+  pointer-events: none;
 }
 .discard-back {
   position: absolute; inset: 0; border-radius: 7px;
@@ -259,14 +264,15 @@ html[data-felt="linen"] .center-arena { background: rgba(255, 255, 255, 0.30); }
 .empty-table-hint {
   padding: 12px 18px; border-radius: 12px; border: 1.5px dashed var(--felt-border);
   color: var(--felt-muted); font-size: 0.85rem; font-weight: 600;
+  pointer-events: none;
 }
 .pair-slot {
   position: relative; width: 78px; height: 126px; flex: 0 0 auto;
   display: flex; align-items: flex-start; justify-content: center;
   border-radius: 10px; border: 2px solid transparent; padding: 2px;
-  background: transparent; cursor: default;
+  background: transparent; cursor: default; pointer-events: none;
 }
-.pair-slot.unbeaten { cursor: pointer; }
+.pair-slot.unbeaten { pointer-events: auto; cursor: pointer; }
 .pair-slot.unbeaten.target-active {
   border-color: var(--gold); background: rgba(229, 184, 85, 0.16);
   box-shadow: 0 0 0 2px rgba(229, 184, 85, 0.35);
@@ -275,17 +281,18 @@ html[data-felt="linen"] .center-arena { background: rgba(255, 255, 255, 0.30); }
   border-color: #6bd395; background: rgba(107, 211, 149, 0.18);
   box-shadow: 0 0 0 2px rgba(107, 211, 149, 0.4);
 }
-.pair-card-atk { position: relative; width: 64px; height: 92px; z-index: 1; }
+.pair-card-atk { position: relative; width: 64px; height: 92px; z-index: 1; pointer-events: none; }
 .pair-card-def {
   position: absolute; width: 64px; height: 92px; top: 26px; left: 10px; z-index: 2;
   transform: rotate(6deg); filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.35));
+  pointer-events: none;
 }
 .pair-slot.unbeaten .pair-card-atk { filter: drop-shadow(0 0 4px rgba(229, 184, 85, 0.4)); }
 .pair-idx-badge {
   position: absolute; top: -6px; left: -4px; z-index: 3;
   min-width: 18px; height: 18px; border-radius: 999px; font-size: 0.64rem; font-weight: 800;
   display: flex; align-items: center; justify-content: center;
-  background: var(--gold); color: #241f14;
+  background: var(--gold); color: #241f14; pointer-events: none;
 }
 
 .arena-status { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 24px; flex-shrink: 0; }
@@ -334,7 +341,7 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
   content: ""; position: absolute; bottom: -5px; left: 12%; right: 12%; height: 4px;
   border-radius: 999px; background: #59c983;
 }
-.pcard-svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25)); }
+.pcard-svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25)); pointer-events: none; }
 
 .hand-actions { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: nowrap; }
 .act-btn {
@@ -452,7 +459,7 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
 }
 .mini-btn:hover { background: var(--surface-2); }
 
-.scoreboard-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.scoreboard-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
 .scoreboard-grid.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .scoreboard-grid.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .sb-cell { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 4px; text-align: center; min-width: 0; }
@@ -467,8 +474,14 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
 .move-log .log-seat { font-weight: 700; margin-right: 4px; }
 .move-log .log-bout { font-weight: 700; color: var(--accent); background: var(--surface-2); padding: 2px 4px; border-radius: 4px; list-style: none; margin-left: -20px; }
 
-.status-pill { font-size: 0.7rem; padding: 1px 7px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
-.status-pill.on { background: #d8ebe0; color: #1f4d35; }
+.status-pill {
+  font-size: 0.72rem; font-weight: 700; padding: 2px 9px; min-height: 26px;
+  border-radius: 999px; background: var(--surface-2); color: var(--muted);
+  border: 1px solid var(--line); cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+.status-pill:hover { border-color: var(--accent); color: var(--ink); }
+.status-pill.on { background: #d8ebe0; color: #1f4d35; border-color: #96c5a9; }
 .eval-body { font-size: 0.8rem; display: flex; flex-direction: column; gap: 6px; }
 .eval-empty { margin: 0; color: var(--muted); }
 .eval-summary { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); }
@@ -489,11 +502,17 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
   display: flex; align-items: center; justify-content: center; padding: 12px; z-index: 20;
 }
 .result-card {
+  position: relative;
   width: min(560px, 100%); max-height: 92%; overflow-y: auto;
   background: var(--surface); color: var(--ink); border-radius: 14px;
   border: 1px solid var(--line); padding: 14px; display: flex; flex-direction: column; gap: 10px;
 }
-.result-title { margin: 0; font-size: 1.15rem; }
+.result-close-btn {
+  position: absolute; top: 10px; inset-inline-end: 10px;
+  width: 34px; height: 34px; min-width: 34px; min-height: 34px;
+  font-size: 1.05rem;
+}
+.result-title { margin: 0; padding-inline-end: 36px; font-size: 1.15rem; }
 .result-sub { margin: 0; font-size: 0.85rem; color: var(--muted); }
 .result-crypto { padding: 5px 9px; border-radius: 8px; background: #e1f2e7; color: #1a5433; font-size: 0.78rem; font-weight: 700; }
 .result-scores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
@@ -604,6 +623,64 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
   background: var(--gold); color: #241f14; font-size: 0.78rem; font-weight: 800; cursor: pointer; white-space: nowrap;
 }
 
+/* Desktop >= 960px: Left 100% full-height felt table, topbar tucked into right sidebar */
+@media (min-width: 960px) {
+  .app-shell {
+    --deck-w: min(clamp(54px, 5.8vw, 84px), 10vh);
+    --pair-w: min(clamp(68px, 7.6vw, 108px), 12.2vh);
+    --hand-w: min(clamp(74px, 8.6vw, 118px), 13.8vh);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(308px, 344px);
+    grid-template-rows: auto minmax(0, 1fr);
+    column-gap: 8px;
+    padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap)) 8px 8px;
+  }
+  .workspace { display: contents; }
+  .pane-table { grid-column: 1; grid-row: 1 / 3; min-height: 0; }
+  .topbar {
+    grid-column: 2;
+    grid-row: 1;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 4px 2px 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand-row { flex-wrap: wrap; row-gap: 2px; }
+  .top-controls { width: 100%; justify-content: space-between; }
+  .level-select { min-width: 74px; max-width: 132px; flex: 0 1 auto; }
+  .lang-select { flex: 1 1 auto; min-width: 0; }
+  .pane-side { grid-column: 2; grid-row: 2; padding-top: 8px; }
+
+  .table-felt { padding: 10px 14px 12px; gap: 8px; }
+  .seat-chip { padding: 5px 11px; font-size: 0.82rem; }
+  .seat-name { max-width: 138px; }
+  .center-arena { padding: 12px 14px; gap: 10px; }
+  .deck-strip { max-width: 680px; }
+  .trump-deck-box { min-width: calc(var(--deck-w) * 2.25); min-height: calc(var(--deck-w) * 1.42 + 8px); padding-left: 8px; }
+  .trump-under-card { left: calc(var(--deck-w) * 0.5 + 8px); width: var(--deck-w); height: calc(var(--deck-w) * 1.42); }
+  .trump-under-card.empty-suit { left: 8px; }
+  .stock-stack { width: var(--deck-w); height: calc(var(--deck-w) * 1.42); }
+  .trump-meta { margin-left: calc(var(--deck-w) * 0.71 + 10px); }
+  .discard-stack { width: calc(var(--deck-w) * 0.92); height: calc(var(--deck-w) * 1.31); }
+
+  .table-pairs { gap: 8px; min-height: calc(var(--pair-w) * 1.43 + 40px); }
+  .pair-slot { width: calc(var(--pair-w) + 18px); height: calc(var(--pair-w) * 1.43 + 34px); }
+  .pair-card-atk, .pair-card-def { width: var(--pair-w); height: calc(var(--pair-w) * 1.43); }
+  .pair-card-def { top: calc(var(--pair-w) * 0.34); left: calc(var(--pair-w) * 0.16); }
+
+  .player-hand { min-height: calc(var(--hand-w) * 1.44 + 22px); padding: 18px 6px 4px; gap: 8px; }
+  .card-btn { width: var(--hand-w); height: calc(var(--hand-w) * 1.44); }
+  .card-btn.tight { margin-left: calc(var(--hand-w) * -0.28); }
+
+  .side-toolbar { gap: 4px; grid-template-columns: minmax(0, 1.85fr) minmax(0, 0.95fr) minmax(0, 0.95fr) minmax(0, 0.95fr); }
+  .tool-btn { font-size: 0.74rem; padding: 0 4px; }
+  .deck-matrix.cols-13 { grid-template-columns: 16px repeat(13, minmax(0, 1fr)); gap: 1px; }
+  .deck-matrix.cols-13 .dm-head,
+  .deck-matrix.cols-13 .dm-suit,
+  .deck-matrix.cols-13 .dm-cell { font-size: 0.62rem; min-height: 24px; }
+}
+
 /* Mobile <= 959px: Full-Viewport Table + 4 Lightweight Bottom Tabs (0px horizontal overflow) */
 @media (max-width: 959px) {
   .topbar { flex-wrap: wrap; padding: 4px 8px 5px; gap: 4px; }
@@ -648,7 +725,7 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
   .table-felt { padding: 6px; border-radius: 10px; gap: 4px; }
   .opp-seats { gap: 4px; min-height: 32px; }
   .seat-chip { padding: 2px 6px; gap: 3px; font-size: 0.68rem; border-radius: 9px; }
-  .seat-name { max-width: 50px; }
+  .seat-name { max-width: 96px; }
 
   .center-arena { padding: 6px 4px; gap: 4px; }
   .deck-strip { gap: 8px; }
@@ -680,7 +757,7 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card-btn, .seat-chip { transition: none !important; }
+  .card-btn, .seat-chip, .status-pill { transition: none !important; }
 }
 </style>
 </head>
@@ -690,7 +767,7 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
     <header class="topbar">
       <div class="brand-row">
         <h1 id="appTitle" class="app-title" data-text="appTitle">Durak</h1>
-        <span id="modeBadge" class="mode-badge" data-text="modeSolo">Solo vs AI</span>
+        <button id="modeBadge" type="button" class="mode-badge" aria-haspopup="dialog" data-text="modeSolo">Solo vs AI</button>
         <span id="version" class="version-tag" dir="ltr">v002 by TaiOne</span>
       </div>
       <div class="top-controls">
@@ -792,6 +869,7 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
           <!-- End-of-Round Showdown Overlay -->
           <div id="roundResult" class="round-result" hidden>
             <div class="result-card">
+              <button id="resultCloseBtn" type="button" class="icon-btn result-close-btn" aria-label="Close">×</button>
               <h2 id="resultHeadline" class="result-title">Round Complete</h2>
               <p id="resultSub" class="result-sub"></p>
               <div id="resultCrypto" class="result-crypto" hidden></div>
@@ -873,7 +951,7 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
         <section class="side-card panel-eval" aria-label="Evaluation">
           <div class="card-head">
             <h2 data-text="evalTitle">◎ Evaluation</h2>
-            <span id="evalStatusTag" class="status-pill">Off</span>
+            <button id="evalStatusTag" type="button" class="status-pill" aria-pressed="false">Off</button>
           </div>
           <div id="evalBody" class="eval-body">
             <p class="eval-empty" data-text="evalPrompt">Enable “◎ Eval” to view win-rate rankings, strategic take advice, and transfer tips.</p>
@@ -1215,6 +1293,7 @@ const RELEASE = 'v002';
     roleDurak: 'DURAK',
     knownBadge: 'Seen',
     seatYou: 'You',
+    seatYouLabeled: '{name} ({you})',
     seatPlayer: 'Player',
     seatAi: 'AI',
     seatEmpty: 'Empty',
@@ -1471,6 +1550,7 @@ const RELEASE = 'v002';
       roleDurak: '杜拉克',
       knownBadge: '明牌',
       seatYou: '你',
+      seatYouLabeled: '{name}（{you}）',
       seatPlayer: '玩家',
       seatAi: '電腦',
       seatEmpty: '空位',
@@ -1716,6 +1796,7 @@ const RELEASE = 'v002';
       roleDurak: '杜拉克',
       knownBadge: '明牌',
       seatYou: '你',
+      seatYouLabeled: '{name}（{you}）',
       seatPlayer: '玩家',
       seatAi: '电脑',
       seatEmpty: '空位',
@@ -1788,6 +1869,10 @@ const RELEASE = 'v002';
       modeP2P: 'オンライン',
       modeSpectate: '観戦中',
       modePuzzle: 'パズル',
+      seatYou: 'あなた',
+      seatYouLabeled: '{name}（{you}）',
+      seatPlayer: 'プレイヤー',
+      seatAi: 'AI',
       share: '共有',
       help: 'ヘルプ',
       tabTable: '卓',
@@ -1823,6 +1908,10 @@ const RELEASE = 'v002';
       modeSolo: 'AI 대전',
       modeLocal: '함께 하기',
       modeP2P: '온라인 P2P',
+      seatYou: '나',
+      seatYouLabeled: '{name} ({you})',
+      seatPlayer: '플레이어',
+      seatAi: 'AI',
       share: '공유',
       help: '도움말',
       tabTable: '테이블',
@@ -2035,6 +2124,7 @@ const RELEASE = 'v002';
       roleDurak: 'ДУРАК',
       knownBadge: 'Видно',
       seatYou: 'Вы',
+      seatYouLabeled: '{name} ({you})',
       seatPlayer: 'Игрок',
       seatAi: 'ИИ',
       hint: 'Подсказка',
@@ -5516,9 +5606,14 @@ const RELEASE = 'v002';
   function seatDisplayName(seat) {
     if (seat < 0 || !state) return '';
     const cfg = seats[seat] || { type: 'ai', aiLevel: prefs.aiLevel };
-    if (appMode === 'solo' && seat === 0) return tr('seatYou');
-    if (appMode === 'p2p' && !isSpectator && seat === myPeerSeat) return tr('seatYou');
-    if (cfg.type === 'human') return tr('seatPlayer') + ' ' + (seat + 1);
+    const seatLabel = tr('seatPlayer') + ' ' + (seat + 1);
+    if (appMode === 'solo' && seat === 0) {
+      return tr('seatYouLabeled', { name: seatLabel, you: tr('seatYou') });
+    }
+    if (appMode === 'p2p' && !isSpectator && seat === myPeerSeat) {
+      return tr('seatYouLabeled', { name: seatLabel, you: tr('seatYou') });
+    }
+    if (cfg.type === 'human') return seatLabel;
     return tr('seatAi') + ' ' + (seat + 1) + ' (L' + (cfg.aiLevel || prefs.aiLevel) + ')';
   }
 
@@ -5580,6 +5675,9 @@ const RELEASE = 'v002';
 
     const sortBtn = document.getElementById('sortBtn');
     if (sortBtn) sortBtn.textContent = prefs.sortMode === 'rank' ? tr('sortRank') : tr('sortSuit');
+
+    const resCloseBtn = document.getElementById('resultCloseBtn');
+    if (resCloseBtn) resCloseBtn.setAttribute('aria-label', tr('close'));
 
     renderAll();
   }
@@ -6599,6 +6697,7 @@ const RELEASE = 'v002';
 
     tag.textContent = evalEnabled ? tr('evalOn') : tr('evalOff');
     tag.className = 'status-pill' + (evalEnabled ? ' on' : '');
+    tag.setAttribute('aria-pressed', evalEnabled ? 'true' : 'false');
     body.replaceChildren();
 
     if (!evalEnabled) {
@@ -7343,10 +7442,15 @@ const RELEASE = 'v002';
     document.getElementById('redoBtn').addEventListener('click', performForward);
     document.getElementById('evalToggleBtn').addEventListener('click', toggleEval);
     document.getElementById('mEvalBtn').addEventListener('click', toggleEval);
+    document.getElementById('evalStatusTag').addEventListener('click', toggleEval);
     document.getElementById('newRoundBtn').addEventListener('click', requestNewRound);
     document.getElementById('mNewBtn').addEventListener('click', requestNewRound);
     document.getElementById('resultNextBtn').addEventListener('click', requestNewRound);
     document.getElementById('resultReplayBtn').addEventListener('click', () => {
+      resultDismissed = true;
+      renderAll();
+    });
+    document.getElementById('resultCloseBtn').addEventListener('click', () => {
       resultDismissed = true;
       renderAll();
     });
@@ -7356,6 +7460,7 @@ const RELEASE = 'v002';
     });
     document.getElementById('modeBtn').addEventListener('click', openModeDialog);
     document.getElementById('mModeBtn').addEventListener('click', openModeDialog);
+    document.getElementById('modeBadge').addEventListener('click', openModeDialog);
     document.getElementById('applyModeBtn').addEventListener('click', applyModeFromDialog);
 
     document.getElementById('resetScoreBtn').addEventListener('click', () => {

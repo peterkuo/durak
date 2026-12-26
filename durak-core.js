@@ -37,11 +37,14 @@
 
   function normalizeRules(input) {
     const r = input || {};
-    const pc = Number(r.playerCount);
+    const rawPc = r.playerCount;
+    const pc = (rawPc === null || rawPc === '' || typeof rawPc === 'boolean') ? NaN : Number(rawPc);
+    const rawDs = r.deckSize;
+    const ds = (rawDs === null || rawDs === '' || typeof rawDs === 'boolean') ? NaN : Number(rawDs);
     return {
-      playerCount: (pc >= 2 && pc <= 4) ? pc : DEFAULT_RULES.playerCount,
+      playerCount: (Number.isInteger(pc) && pc >= 2 && pc <= 4) ? pc : DEFAULT_RULES.playerCount,
       variant: r.variant === 'perevodnoy' ? 'perevodnoy' : 'podkidnoy',
-      deckSize: Number(r.deckSize) === 52 ? 52 : 36,
+      deckSize: ds === 52 ? 52 : 36,
       firstDiscard5: r.firstDiscard5 !== undefined ? Boolean(r.firstDiscard5) : DEFAULT_RULES.firstDiscard5,
       throwInMode: r.throwInMode === 'all' ? 'all' : 'neighbors'
     };
@@ -161,7 +164,10 @@
       moveHistory: s.moveHistory.map(m => Object.assign({}, m)),
       lastBoutOutcome: s.lastBoutOutcome, // null | 'beaten' | 'take'
       lastActionSummary: s.lastActionSummary ? Object.assign({}, s.lastActionSummary) : null,
-      puzzleId: s.puzzleId || null
+      puzzleId: s.puzzleId || null,
+      seq: Number.isInteger(s.seq) ? s.seq : 0,
+      controllerEpoch: Number.isInteger(s.controllerEpoch) ? s.controllerEpoch : 0,
+      processedReqIds: Array.isArray(s.processedReqIds) ? s.processedReqIds.slice(-64) : []
     };
   }
 
@@ -287,12 +293,12 @@
     const stock = deck.slice(cursor);
     const trumpCard = stock.length > 0 ? stock[stock.length - 1] : (o.trumpCard != null ? o.trumpCard : deck[deck.length - 1]);
     const trumpSuit = o.trumpSuit != null ? o.trumpSuit : suitOf(trumpCard);
-    const opener = (o.attacker != null && o.attacker >= 0 && o.attacker < n)
+    const opener = (Number.isInteger(o.attacker) && o.attacker >= 0 && o.attacker < n)
       ? o.attacker
       : findLowestTrumpOpener(hands, trumpSuit, rules.deckSize);
     const defender = (opener + 1) % n;
     const initScores = Array.isArray(o.initialMatchScores) && o.initialMatchScores.length === n
-      ? o.initialMatchScores.map(v => normalizeZero(Number(v) || 0))
+      ? o.initialMatchScores.map(v => (v !== null && v !== '' && typeof v !== 'boolean' && Number.isFinite(Number(v))) ? normalizeZero(Math.trunc(Number(v))) : 0)
       : new Array(n).fill(0);
 
     return {
@@ -326,7 +332,10 @@
       moveHistory: [],
       lastBoutOutcome: null,
       lastActionSummary: null,
-      puzzleId: o.puzzleId || null
+      puzzleId: o.puzzleId || null,
+      seq: 0,
+      controllerEpoch: 0,
+      processedReqIds: []
     };
   }
 
@@ -594,10 +603,29 @@
   }
 
   function applyAction(state, action, opts) {
+    // Idempotency, ordering & epoch checks MUST precede terminal/legality checks (KNOWN_BUGS #2, #3, #9, #15)
+    if (action && typeof action === 'object') {
+      if (typeof action.reqId === 'string' && action.reqId.length > 0 &&
+          Array.isArray(state.processedReqIds) && state.processedReqIds.includes(action.reqId)) {
+        return state;
+      }
+      if (action.seq !== undefined && (!Number.isInteger(action.seq) || action.seq < (state.seq || 0))) {
+        return state;
+      }
+      if (action.controllerEpoch !== undefined && (!Number.isInteger(action.controllerEpoch) || action.controllerEpoch < (state.controllerEpoch || 0))) {
+        return state;
+      }
+    }
     if (!isActionLegal(state, action)) {
       throw new Error('Illegal Durak action: ' + JSON.stringify(action) + ' in phase ' + state.phase);
     }
     const next = (opts && opts.mutate) ? state : cloneState(state);
+    next.seq = (Number.isInteger(next.seq) ? next.seq : 0) + 1;
+    if (typeof action.reqId === 'string' && action.reqId.length > 0) {
+      if (!Array.isArray(next.processedReqIds)) next.processedReqIds = [];
+      next.processedReqIds.push(action.reqId);
+      if (next.processedReqIds.length > 64) next.processedReqIds.splice(0, next.processedReqIds.length - 64);
+    }
     const seat = action.seat;
     const rec = Object.assign({ bout: next.boutNumber }, action);
 
@@ -740,7 +768,9 @@
       lastBoutOutcome: state.lastBoutOutcome,
       lastActionSummary: state.lastActionSummary ? Object.assign({}, state.lastActionSummary) : null,
       moveHistory: state.moveHistory.map(m => Object.assign({}, m)),
-      puzzleId: state.puzzleId || null
+      puzzleId: state.puzzleId || null,
+      seq: Number.isInteger(state.seq) ? state.seq : 0,
+      controllerEpoch: Number.isInteger(state.controllerEpoch) ? state.controllerEpoch : 0
     };
   }
 
@@ -788,7 +818,7 @@
         deck = line.slice(5).split(',').map(c => parseCard(c));
         if (deck.some(c => c < 0)) throw new Error('Invalid card in DECK');
       } else if (line.startsWith('SCORES ')) {
-        scores = line.slice(7).split(',').map(v => normalizeZero(Number(v) || 0));
+        scores = line.slice(7).split(',').map(v => (v !== '' && Number.isFinite(Number(v))) ? normalizeZero(Math.trunc(Number(v))) : 0);
       } else if (line.startsWith('TRUMP ')) {
         trumpCard = parseCard(line.slice(6));
       } else if (line.startsWith('PUZZLE ')) {
@@ -1086,7 +1116,10 @@
       moveHistory: [],
       lastBoutOutcome: null,
       lastActionSummary: null,
-      puzzleId: p.id
+      puzzleId: p.id,
+      seq: 0,
+      controllerEpoch: 0,
+      processedReqIds: []
     };
     return st;
   }

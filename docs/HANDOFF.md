@@ -86,3 +86,20 @@ node tools/publish-app.mjs durak --sync --queue
 - **正式網址 / Pages**：[https://peterkuo.github.io/durak/](https://peterkuo.github.io/durak/)（`main` / `/` 已啟用）
 - **交付版本**：`v001`（程式提交 `b2cda9af20cca74b8969d2270b23ddc13ebec731`，純交接紀錄不升版）
 - **公開目錄佇列**：已投遞進 `webapp-kit` `directory-queue`，待全批補推完成後合批同步至 `webApps`。
+
+## 七點式靜態審查與千局無頭壓測 QA（2026-12-26）
+- **修復 Bug 數**：7 項（皆採最小局部 Diff，未整檔重寫）
+  1. `durak-core.js`：補齊 `seq`、`controllerEpoch`、`processedReqIds`（上限 64 筆），`applyAction` 於合法性／終局判斷前先做冪等／亂序／控制權版本檢查（#2/#3/#9/#15）。
+  2. `durak-core.js`：`normalizeRules`、`createGame`、`decodeRecord` 改採嚴格 `Number.isInteger`／`Number.isFinite` 排除 `boolean`/`null`/`''`/`NaN`/`Infinity`（#17/#20）。
+  3. `app.js`：`broadcastStateSync()` 改用 `Core.getVisibleState` 逐席過濾（根除 `cloneState` 外洩 `seed`、`initialDeck`、`processedReqIds`），且未入座連線嚴格跳過不再預設回退 `seat 1`（#8/#11/#13/#26）。
+  4. `app.js`：P2P 客端禁對已脫敏快照直呼 `Core.applyAction` 本地推進，改為唯讀驗合法性＋`p2pPendingAction` 防連點鎖＋附 `reqId`/`seq`/`controllerEpoch` 送交房主權威驗證（#12）。
+  5. `app.js`：補齊跨局 `(roundNo, seq)` 同步丟棄舊包、Undo/Forward 遞增 `seq`/`controllerEpoch`、AI `setTimeout` 回調複核 `controllerEpoch`/`seq`，並於房主 `undo_request`/`undo_reply` 驗證發送者整數座位（#3/#9/#15/#23/#26）。
+  6. `app.js`：新增集中式 `cleanupP2P()`／`cleanupAll()`（綁定 `pagehide`），`reconnectTimers` 改用 `Map` 按 `peerId` 管理、重連即清、逾時交棒 AI 並遞增 `controllerEpoch`；統一改以 `getStockCount(state)` 讀取牌庫餘量（#10/#14/#16/#23）。
+  7. `p2p-net.js`：觀戰出口過濾補上無全域 `MentalPoker` 時的內建機密黑名單與 `state` 機密欄剝除，並於 `close()` 歸零 `heartbeatTimer` 與清空 `seenMsgIds`（#10/#19）。
+- **新增壓測與全套驗證（全部 0 error）**：
+  - `node tools/state-test.mjs`：`PASS: [durak] 1000 games, 0 errors`
+  - `node tools/offline.mjs`：已重建 `offline.html`
+  - `node --test tools/verify.mjs`：`16/16 pass`
+  - `node C:\projects\webApp\webapp-kit\tools\stability-lint.mjs C:\projects\webApp\durak`：`PASS stability-lint durak: 0 error(s), 0 warn(s)`
+  - 既有家族測試回歸：`test-differential.mjs`（432 局 / 64,566 手）、`test-properties.mjs`（10/10 題庫 / 30/30 公平視野）、`test-mutation.mjs`（12/12 KILLED）、`test-crypto-p2p.mjs`、`test-e2e-edge.mjs`（雙分頁 P2P / 桌機手機 / RTL / `file://` 0 error）全數通過。
+- `[KNOWN_BUGS_CANDIDATE]` [P2P 廣播未入座回退與單一重連計時器覆寫] `broadcastStateSync` 對未在 `peerSeatMap` 的連線不可預設回退至 `seat 1`（應跳過非整數／負座位），否則會將 1 號位私密手牌外洩給滿員額外連線；且多人房 `reconnectTimer` 必須改用 `Map(peerId -> timer)` 避免後斷線者覆寫前一位的逾時控制權。

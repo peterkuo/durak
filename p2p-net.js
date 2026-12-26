@@ -326,8 +326,23 @@
       for (const [, entry] of this.conns) {
         if (!entry.open) continue;
         if (filterRole && entry.role !== filterRole) continue;
-        if (entry.role === 'spectator' && root.MentalPoker) {
-          const safe = root.MentalPoker.sanitizeForSpectator(msg);
+        if (entry.role === 'spectator') {
+          let safe = msg;
+          if (root.MentalPoker && typeof root.MentalPoker.sanitizeForSpectator === 'function') {
+            safe = root.MentalPoker.sanitizeForSpectator(msg);
+          } else if (msg && typeof msg === 'object') {
+            if ((msg.type === 'mp_card_key' && msg.scope !== 'public') ||
+                msg.type === 'mp_hand_private' || msg.type === 'mp_key_handover') {
+              safe = null;
+            } else if (msg.state && typeof msg.state === 'object') {
+              const cleanState = Object.assign({}, msg.state);
+              delete cleanState.seed;
+              delete cleanState.initialDeck;
+              delete cleanState.processedReqIds;
+              cleanState.stock = [];
+              safe = Object.assign({}, msg, { state: cleanState });
+            }
+          }
           if (!safe) continue;
           entry.send(safe);
         } else {
@@ -343,12 +358,13 @@
 
     close() {
       this.closed = true;
-      if (this.heartbeatTimer) clearInterval(this.heartbeatTimer);
+      if (this.heartbeatTimer) { clearInterval(this.heartbeatTimer); this.heartbeatTimer = null; }
       for (const entry of this.conns.values()) {
         try { entry.close(); } catch { /* ignore */ }
       }
       this.conns.clear();
       this.spectatorIds.clear();
+      this.seenMsgIds.clear();
       if (this.bc) { try { this.bc.close(); } catch { /* ignore */ } this.bc = null; }
       if (this.ws) { try { this.ws.close(); } catch { /* ignore */ } this.ws = null; }
     }

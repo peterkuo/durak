@@ -128,3 +128,9 @@ node tools/publish-app.mjs durak --sync --queue
   - `node --test tools/verify.mjs`：16/16 pass
   - `node C:\projects\webApp\webapp-kit\tools\stability-lint.mjs C:\projects\webApp\durak`：0 error(s), 0 warn(s)
   - `node tools/test-e2e-edge.mjs`：`desktop(1280x800,card=110px,side=344px)=0px, mobile(390x844)=0px, seat-label=OK, hit-test=OK, eval-pill-toggle=OK, result-close=OK, 2P/52C=OK, pass&play-curtain-hides-tracker=OK, transfer-btn=OK, qr-svg=184x184, undo/fwd/io=OK, p2p-dual-tab=OK, ar-rtl/de=0px, offline-file=OK, errors=0`
+
+## Wave 2 撲克家族對齊紀錄（`v004`，2026-12-27）
+- **P2P 連線大廳標題**：`#p2pLobbyBox` 補上「連線大廳」標題（18 語系），單機首屏維持純淨，完整保留既有 Mental Poker SRA 加密洗牌與驗牌流程。
+- **`R163` 綠絨桌校準護眼主題**：於「？」外觀偏好新增 6 組校準色票（暖米白／柔暖羊皮紙／森霧淺綠／霧石淺灰／松林深墨／胡桃暗木）＋自訂調色盤（依相對亮度自動推導對比 ≥ 7:1），深色模式下右側記牌器／已知明牌／計分板／評估／彈窗全面 token 化（`.dm-cell.unseen` 跟隨 `--surface`，紅心／方塊提亮、黑桃／梅花跟隨 `--ink`），牌桌卡面維持高對比白卡面，偏好持久化於 `durak:state:v1`。
+- **桌機側欄拖拉調寬＋容器響應縮放**：新增 `#paneResizer`（`col-resize`、`300px`～`min(640px, 50vw)`、雙擊還原 `344px`、鍵盤微調、`localStorage` 記憶）；`.pane-side` 啟用 `container-type: inline-size` 並以 `@container side` 同步放大記牌器／計分板／紀錄／評估／工具列。
+- **R100 / R105 / R154 / R115**：將 `#language` 移入「？」頂端（`stability-lint` 0 error / 0 warn）；`[hidden] !important` 限縮 `@media screen`；`#appToast` 預設隱藏並錨定頂部安全區；`.room-input` 補 `flex-shrink: 0`；`test-e2e-edge.mjs` 補 CDP `setDownloadBehavior: deny` 與 R163／連線大廳／側欄調寬斷言。

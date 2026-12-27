@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-felt="pine">
+<html lang="en" dir="ltr" data-felt="pine" data-shell="warm" data-theme-tone="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,18 +14,46 @@
   <style>
 /* Durak — Muji Minimalist Dual-Pane Desktop / 4-Tab Full-Viewport Mobile */
 :root {
+  color-scheme: light;
   --bg: #f4f1e8;
   --surface: #fbf9f4;
   --surface-2: #ede8dc;
   --ink: #2c2a26;
-  --muted: #666158;
+  --muted: #5c554b;
   --accent: #38574a;
   --accent-ink: #fbf9f4;
   --red-accent: #b83227;
   --gold: #e5b855;
   --warn: #d48224;
-  --danger: #c0392b;
+  --danger: #b83227;
   --line: #d6cfc0;
+  --suit-red: #b83227;
+  --suit-black: var(--ink);
+  --suit-diamond: #1e62a8;
+  --suit-club: #1f7a4c;
+  --pos-ink: #246a45;
+  --pill-on-bg: #d8ebe0;
+  --pill-on-line: #82b898;
+  --pill-on-ink: #1f4d35;
+  --mine-bg: #d9eee2;
+  --mine-line: #2f7a53;
+  --mine-ink: #16442c;
+  --trump-bg: #fdf4dc;
+  --trump-line: #d49f28;
+  --trump-ink: #6f4d00;
+  --known-bg: #fce6e3;
+  --known-line: #b83227;
+  --known-ink: #8f2219;
+  --table-card-bg: #dceef7;
+  --table-card-line: #2b6f94;
+  --table-card-ink: #133b52;
+  --played-bg: #eae5d9;
+  --played-line: #ddd6c7;
+  --crypto-ok-bg: #e1f2e7;
+  --crypto-ok-ink: #1a5433;
+  --toast-bg: #2c2a26;
+  --toast-ink: #fbf9f4;
+  --side-w: 344px;
   --radius: 12px;
   --tap-min: 44px;
   --top-gap: 10px;
@@ -35,6 +63,94 @@
   --felt-muted: #c9d9d0;
   --felt-chip: rgba(18, 34, 28, 0.62);
   --felt-border: rgba(246, 243, 235, 0.18);
+}
+
+/* R163 Poker green-felt calibrated eye-care shell themes */
+html[data-shell="parchment"] {
+  --bg: #ded8ca;
+  --surface: #e7e1d4;
+  --surface-2: #cfc7b6;
+  --line: #b0a591;
+  --ink: #1a1814;
+  --muted: #464036;
+  --accent: #284a3b;
+  --accent-ink: #f7f4ec;
+  --danger: #a8261c;
+  --suit-red: #a8261c;
+}
+html[data-shell="moss"] {
+  --bg: #d1ddd5;
+  --surface: #dce6df;
+  --surface-2: #bfcfc4;
+  --line: #96ad9e;
+  --ink: #141f18;
+  --muted: #364a3e;
+  --accent: #214836;
+  --accent-ink: #f4faf6;
+  --danger: #a8261c;
+  --suit-red: #a8261c;
+}
+html[data-shell="stone"] {
+  --bg: #d7dcd9;
+  --surface: #e2e6e4;
+  --surface-2: #c5ccc8;
+  --line: #9ca6a0;
+  --ink: #161c19;
+  --muted: #3f4944;
+  --accent: #254a3c;
+  --accent-ink: #f5f9f7;
+  --danger: #a8261c;
+  --suit-red: #a8261c;
+}
+html[data-theme-tone="dark"] {
+  color-scheme: dark;
+  --suit-red: #ff8c82;
+  --suit-black: var(--ink);
+  --suit-diamond: #79b8ff;
+  --suit-club: #74d69c;
+  --pos-ink: #7fdca8;
+  --pill-on-bg: #244538;
+  --pill-on-line: #5da382;
+  --pill-on-ink: #dff4e8;
+  --mine-bg: #264839;
+  --mine-line: #64ad87;
+  --mine-ink: #dff4e8;
+  --trump-bg: #453a1e;
+  --trump-line: #d4a640;
+  --trump-ink: #fde3a0;
+  --known-bg: #4a2623;
+  --known-line: #e07b72;
+  --known-ink: #ffd1cc;
+  --table-card-bg: #20394a;
+  --table-card-line: #5d9dc2;
+  --table-card-ink: #d4ecfa;
+  --played-bg: #2b3430;
+  --played-line: #3f4d47;
+  --crypto-ok-bg: #214033;
+  --crypto-ok-ink: #b9efd0;
+  --toast-bg: #edf4f0;
+  --toast-ink: #17211d;
+  --accent-ink: #102019;
+}
+html[data-shell="pineDark"] {
+  --bg: #17211d;
+  --surface: #202d28;
+  --surface-2: #2b3c35;
+  --line: #425950;
+  --ink: #edf4f0;
+  --muted: #b3c5bc;
+  --accent: #83d4ad;
+  --danger: #ff8a80;
+}
+html[data-shell="walnut"] {
+  --bg: #1e1b18;
+  --surface: #282420;
+  --surface-2: #37322c;
+  --line: #524b42;
+  --ink: #f3ede3;
+  --muted: #c3b9a9;
+  --accent: #85d1a9;
+  --danger: #ff8a80;
 }
 
 html[data-felt="linen"] {
@@ -77,7 +193,7 @@ html, body {
 button, select, input, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #update[hidden] { display: none; }
-[hidden] { display: none !important; }
+@media screen { [hidden] { display: none !important; } }
 
 .app-shell {
   display: flex;
@@ -367,6 +483,7 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
 .mq-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
 /* Right Column Sidebar */
+.pane-resizer { display: none; }
 .pane-side { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
 .side-toolbar { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1fr); gap: 5px; flex-shrink: 0; }
 .undo-group {
@@ -413,11 +530,11 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
 .tracker-legend { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-size: 0.68rem; color: var(--muted); margin-bottom: 6px; }
 .lg-item { display: inline-flex; align-items: center; gap: 3px; }
 .lg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--line); }
-.lg-dot.unseen { background: #fff; border-color: #9e9684; }
-.lg-dot.mine { background: #d9eee2; border-color: #2f7a53; }
-.lg-dot.trump { background: #fdf4dc; border-color: #d49f28; }
-.lg-dot.known { background: #fce6e3; border-color: #c0352a; }
-.lg-dot.discard { background: #e3ded3; border-color: #c2bba8; opacity: 0.55; }
+.lg-dot.unseen { background: var(--surface); border-color: var(--ink); }
+.lg-dot.mine { background: var(--mine-bg); border-color: var(--mine-line); }
+.lg-dot.trump { background: var(--trump-bg); border-color: var(--trump-line); }
+.lg-dot.known { background: var(--known-bg); border-color: var(--known-line); }
+.lg-dot.discard { background: var(--played-bg); border-color: var(--played-line); opacity: 0.65; }
 
 .deck-matrix { display: grid; gap: 2px; margin-bottom: 8px; }
 .deck-matrix.cols-9 { grid-template-columns: 20px repeat(9, minmax(0, 1fr)); }
@@ -429,15 +546,15 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
 }
 .dm-head { color: var(--muted); font-size: 0.66rem; }
 .dm-suit { font-size: 0.9rem; border-radius: 4px; }
-.dm-suit.is-trump-row { background: #fdf4dc; border: 1px solid #d49f28; }
-.dm-cell { border: 1px solid var(--line); background: #fff; }
-.dm-cell.is-trump-row { border-color: #dfb860; }
-.dm-cell.unseen { background: #fff; border-color: #a8a08e; }
-.dm-cell.mine { background: #d9eee2; border-color: #2f7a53; color: #16442c; }
-.dm-cell.bottom-trump { background: #fdf4dc; border: 1.5px solid #c99214; font-weight: 900; }
-.dm-cell.known-opp { background: #fce6e3; border: 1.5px solid #b83227; color: #8f2219; font-weight: 900; }
-.dm-cell.table-card { background: #dceef7; border: 1.5px solid #2b6f94; }
-.dm-cell.discard { background: #eae5d9; border-color: #ddd6c7; opacity: 0.34; text-decoration: line-through; }
+.dm-suit.is-trump-row { background: var(--trump-bg); border: 1px solid var(--trump-line); }
+.dm-cell { border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.dm-cell.is-trump-row { border-color: var(--trump-line); }
+.dm-cell.unseen { background: var(--surface); border-color: var(--line); }
+.dm-cell.mine { background: var(--mine-bg); border-color: var(--mine-line); color: var(--mine-ink); }
+.dm-cell.bottom-trump { background: var(--trump-bg); border: 1.5px solid var(--trump-line); color: var(--trump-ink); font-weight: 900; }
+.dm-cell.known-opp { background: var(--known-bg); border: 1.5px solid var(--known-line); color: var(--known-ink); font-weight: 900; }
+.dm-cell.table-card { background: var(--table-card-bg); border: 1.5px solid var(--table-card-line); color: var(--table-card-ink); }
+.dm-cell.discard { background: var(--played-bg); border-color: var(--played-line); opacity: 0.42; text-decoration: line-through; }
 
 .tracker-subhead { margin-top: 4px; }
 .known-opp-list { display: flex; flex-direction: column; gap: 5px; font-size: 0.76rem; }
@@ -446,7 +563,7 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
 .known-cards-wrap { display: flex; flex-wrap: wrap; gap: 3px; }
 .known-tok {
   display: inline-block; padding: 1px 5px; border-radius: 5px;
-  background: #fff6f5; border: 1px solid #c0352a; font-weight: 700; font-size: 0.73rem;
+  background: var(--known-bg); border: 1px solid var(--known-line); font-weight: 700; font-size: 0.73rem;
 }
 .known-empty { font-size: 0.74rem; color: var(--muted); font-style: italic; }
 
@@ -465,7 +582,7 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
 .sb-cell { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 4px; text-align: center; min-width: 0; }
 .sb-name { display: block; font-size: 0.69rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sb-val { display: block; font-size: 0.9rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-.sb-val.pos { color: #246a45; }
+.sb-val.pos { color: var(--pos-ink); }
 .sb-val.neg { color: var(--danger); }
 .score-scope-note { margin-top: 3px; font-size: 0.68rem; color: var(--muted); }
 
@@ -481,7 +598,7 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
   transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
 }
 .status-pill:hover { border-color: var(--accent); color: var(--ink); }
-.status-pill.on { background: #d8ebe0; color: #1f4d35; border-color: #96c5a9; }
+.status-pill.on { background: var(--pill-on-bg); color: var(--pill-on-ink); border-color: var(--pill-on-line); }
 .eval-body { font-size: 0.8rem; display: flex; flex-direction: column; gap: 6px; }
 .eval-empty { margin: 0; color: var(--muted); }
 .eval-summary { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); }
@@ -514,7 +631,7 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
 }
 .result-title { margin: 0; padding-inline-end: 36px; font-size: 1.15rem; }
 .result-sub { margin: 0; font-size: 0.85rem; color: var(--muted); }
-.result-crypto { padding: 5px 9px; border-radius: 8px; background: #e1f2e7; color: #1a5433; font-size: 0.78rem; font-weight: 700; }
+.result-crypto { padding: 5px 9px; border-radius: 8px; background: var(--crypto-ok-bg); color: var(--crypto-ok-ink); font-size: 0.78rem; font-weight: 700; }
 .result-scores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .rs-row {
   display: flex; justify-content: space-between; align-items: center; padding: 6px 9px;
@@ -559,9 +676,10 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
 .seat-cfg-row { display: flex; align-items: center; gap: 4px; padding: 5px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); font-size: 0.78rem; }
 .seat-cfg-row select { height: 30px; font-size: 0.76rem; }
 .p2p-box { margin-top: 8px; padding: 9px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.p2p-lobby-title { margin: 0; font-size: 0.86rem; font-weight: 700; color: var(--accent); }
 .p2p-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .text-input { height: 40px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 0 10px; min-width: 0; }
-.room-input { width: 88px; text-transform: uppercase; font-weight: 800; letter-spacing: 0.12em; text-align: center; }
+.room-input { width: 88px; flex-shrink: 0; max-width: 100%; text-transform: uppercase; font-weight: 800; letter-spacing: 0.12em; text-align: center; }
 .p2p-room-info { padding: 8px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); font-size: 0.82rem; }
 .p2p-leave-row { display: flex; gap: 6px; flex-wrap: wrap; }
 .hint-note { margin: 0; font-size: 0.78rem; color: var(--muted); }
@@ -582,7 +700,37 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
 
 /* Help Sections */
 .help-body p { margin: 0 0 8px; font-size: 0.86rem; line-height: 1.55; }
-.help-pref { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.help-pref { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.help-lang-row { margin-bottom: 10px; }
+.help-lang-row label { font-weight: 700; color: var(--ink); }
+.shell-theme-group { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.shell-theme-label { font-size: 0.82rem; font-weight: 600; color: var(--ink); }
+.shell-swatches { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.shell-swatch {
+  position: relative; width: 44px; height: 44px; padding: 5px; border: none; border-radius: 999px;
+  background: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+}
+.shell-swatch::before {
+  content: ""; width: 30px; height: 30px; border-radius: 999px;
+  background: var(--sw); border: 2px solid var(--line); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+.shell-swatch.active::before, .shell-swatch[aria-checked="true"]::before {
+  border-color: var(--sw-ring, var(--accent));
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--sw-ring, var(--accent));
+}
+.shell-swatch-custom {
+  position: relative; width: 44px; height: 44px; padding: 5px; border-radius: 999px;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+}
+.shell-swatch-custom input[type="color"] { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.shell-custom-dot {
+  width: 30px; height: 30px; border-radius: 999px; border: 2px solid var(--line);
+  background: conic-gradient(#e67e73, #e6be6c, #74c493, #6ca8d9, #a68ad4, #e67e73);
+}
+.shell-swatch-custom.active .shell-custom-dot {
+  border-color: var(--accent); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+}
+.shell-swatch-custom:focus-within .shell-custom-dot { outline: 2px solid var(--accent); outline-offset: 2px; }
 .install-block { border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 6px; }
 .install-block h3 { margin: 6px 0 2px; font-size: 0.86rem; }
 .install-block #offline, .install-block #update {
@@ -607,15 +755,17 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
 .curtain-title { margin: 0; font-size: 1.4rem; }
 .curtain-desc { margin: 0; font-size: 0.95rem; color: #d3dfd7; }
 
-/* Manual Top-Layer Toast */
+/* Manual Top-Layer Toast (R154 default hidden unless open) */
 .app-toast {
-  position: fixed; inset: auto auto 64px 50%; transform: translateX(-50%);
+  display: none;
+  position: fixed; inset: max(14px, env(safe-area-inset-top, 0px)) auto auto 50%; transform: translateX(-50%);
   margin: 0; padding: 8px 14px; border: none; border-radius: 999px;
-  background: #2c2a26; color: #fbf9f4; font-size: 0.84rem; font-weight: 600;
+  background: var(--toast-bg); color: var(--toast-ink); font-size: 0.84rem; font-weight: 600;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28); pointer-events: none;
   max-width: calc(100vw - 24px); text-align: center;
 }
-.app-toast.has-action {
+.app-toast:popover-open, .app-toast.show { display: block; }
+.app-toast.has-action:popover-open, .app-toast.has-action.show {
   pointer-events: auto; display: inline-flex; align-items: center; gap: 10px; padding: 6px 10px 6px 14px;
 }
 .toast-undo-btn {
@@ -623,22 +773,34 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
   background: var(--gold); color: #241f14; font-size: 0.78rem; font-weight: 800; cursor: pointer; white-space: nowrap;
 }
 
-/* Desktop >= 960px: Left 100% full-height felt table, topbar tucked into right sidebar */
+/* Desktop >= 960px: Left 100% full-height felt table, resizable right sidebar with container scaling */
 @media (min-width: 960px) {
   .app-shell {
     --deck-w: min(clamp(54px, 5.8vw, 84px), 10vh);
     --pair-w: min(clamp(68px, 7.6vw, 108px), 12.2vh);
     --hand-w: min(clamp(74px, 8.6vw, 118px), 13.8vh);
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(308px, 344px);
+    grid-template-columns: minmax(0, 1fr) 8px var(--side-w, 344px);
     grid-template-rows: auto minmax(0, 1fr);
-    column-gap: 8px;
+    column-gap: 0;
     padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap)) 8px 8px;
   }
   .workspace { display: contents; }
   .pane-table { grid-column: 1; grid-row: 1 / 3; min-height: 0; }
+  .pane-resizer {
+    grid-column: 2; grid-row: 1 / 3;
+    display: flex; align-items: center; justify-content: center;
+    cursor: col-resize; touch-action: none; user-select: none; position: relative;
+  }
+  .pane-resizer::after {
+    content: ""; width: 3px; height: 48px; border-radius: 999px;
+    background: var(--line); opacity: 0.45; transition: opacity 0.12s, background 0.12s, height 0.12s;
+  }
+  .pane-resizer:hover::after, .pane-resizer:focus-visible::after, body.resizing-sidebar .pane-resizer::after {
+    opacity: 1; background: var(--accent); height: 72px;
+  }
   .topbar {
-    grid-column: 2;
+    grid-column: 3;
     grid-row: 1;
     flex-direction: column;
     align-items: stretch;
@@ -647,10 +809,12 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
     border-bottom: 1px solid var(--line);
   }
   .brand-row { flex-wrap: wrap; row-gap: 2px; }
-  .top-controls { width: 100%; justify-content: space-between; }
-  .level-select { min-width: 74px; max-width: 132px; flex: 0 1 auto; }
-  .lang-select { flex: 1 1 auto; min-width: 0; }
-  .pane-side { grid-column: 2; grid-row: 2; padding-top: 8px; }
+  .top-controls { width: 100%; justify-content: flex-end; }
+  .level-select { min-width: 74px; flex: 1 1 auto; }
+  .pane-side {
+    grid-column: 3; grid-row: 2; padding-top: 8px;
+    container-type: inline-size; container-name: side;
+  }
 
   .table-felt { padding: 10px 14px 12px; gap: 8px; }
   .seat-chip { padding: 5px 11px; font-size: 0.82rem; }
@@ -679,6 +843,28 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
   .deck-matrix.cols-13 .dm-head,
   .deck-matrix.cols-13 .dm-suit,
   .deck-matrix.cols-13 .dm-cell { font-size: 0.62rem; min-height: 24px; }
+}
+
+@container side (min-width: 400px) {
+  .tool-btn { min-height: 44px; font-size: 0.86rem; padding: 0 8px; }
+  .side-tab-btn { min-height: 38px; font-size: 0.88rem; }
+  .card-head h2 { font-size: 0.96rem; }
+  .sb-name { font-size: 0.78rem; }
+  .sb-val { font-size: 1.08rem; }
+  .deck-matrix.cols-9 .dm-head, .deck-matrix.cols-9 .dm-suit, .deck-matrix.cols-9 .dm-cell { min-height: 32px; font-size: 0.82rem; }
+  .deck-matrix.cols-13 .dm-head, .deck-matrix.cols-13 .dm-suit, .deck-matrix.cols-13 .dm-cell { min-height: 30px; font-size: 0.72rem; }
+  .move-log { font-size: 0.86rem; }
+  .eval-body { font-size: 0.88rem; }
+  .eval-rate { font-size: 1.2rem; }
+}
+@container side (min-width: 500px) {
+  .tool-btn { min-height: 46px; font-size: 0.92rem; }
+  .sb-name { font-size: 0.86rem; }
+  .sb-val { font-size: 1.22rem; }
+  .deck-matrix.cols-9 .dm-head, .deck-matrix.cols-9 .dm-suit, .deck-matrix.cols-9 .dm-cell { min-height: 38px; font-size: 0.94rem; }
+  .deck-matrix.cols-13 .dm-head, .deck-matrix.cols-13 .dm-suit, .deck-matrix.cols-13 .dm-cell { min-height: 34px; font-size: 0.82rem; }
+  .move-log { font-size: 0.94rem; }
+  .eval-body { font-size: 0.95rem; }
 }
 
 /* Mobile <= 959px: Full-Viewport Table + 4 Lightweight Bottom Tabs (0px horizontal overflow) */
@@ -753,7 +939,7 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
   .rules-grid, .seat-config-box, .puzzle-list { grid-template-columns: minmax(0, 1fr); }
   .side-toolbar { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1fr); }
   .tool-btn { font-size: 0.72rem; padding: 0 4px; }
-  .app-toast { inset: auto auto 56px 50%; }
+  .app-toast { inset: max(12px, env(safe-area-inset-top, 0px)) auto auto 50%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -768,11 +954,10 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
       <div class="brand-row">
         <h1 id="appTitle" class="app-title" data-text="appTitle">Durak</h1>
         <button id="modeBadge" type="button" class="mode-badge" aria-haspopup="dialog" data-text="modeSolo">Solo vs AI</button>
-        <span id="version" class="version-tag" dir="ltr">v003 by TaiOne</span>
+        <span id="version" class="version-tag" dir="ltr">v004 by TaiOne</span>
       </div>
       <div class="top-controls">
         <select id="levelSelect" class="ctrl-select level-select" aria-label="AI Difficulty"></select>
-        <select id="language" class="ctrl-select lang-select" aria-label="Language"></select>
         <button id="shareBtn" type="button" class="icon-btn" aria-label="Share" aria-haspopup="dialog" title="Share">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M15 5l5 5-5 5"/>
@@ -884,6 +1069,9 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
           </div>
         </div>
       </section>
+
+      <!-- Desktop Sidebar Resizer -->
+      <div id="paneResizer" class="pane-resizer" role="separator" aria-orientation="vertical" aria-label="Resize sidebar" aria-valuemin="300" aria-valuemax="640" aria-valuenow="344" tabindex="0"></div>
 
       <!-- Right Column: Controls, Scoreboard, Side Tabs (Tracker / Record / Eval) -->
       <aside id="paneSide" class="pane-side" data-side-tab="tracker">
@@ -1020,6 +1208,7 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
           </select>
         </div>
         <div id="p2pLobbyBox" class="p2p-box" hidden>
+          <h4 class="p2p-lobby-title" data-text="p2pLobbyTitle">Online Lobby</h4>
           <p class="hint-note" data-text="p2pCryptoNote">Host shuffles with SRA (257-bit) and generates a verifiable proof bundle; hands sync per seat over P2P.</p>
           <div class="p2p-row">
             <button id="createRoomBtn" type="button" class="act-btn primary" data-text="createRoom">Create Room</button>
@@ -1148,6 +1337,10 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
     </div>
     <div class="dialog-scroll help-body">
       <section class="help-pref">
+        <div class="field-row help-lang-row">
+          <label for="language" data-text="langLabel">Language</label>
+          <select id="language" class="ctrl-select lang-select" aria-label="Language"></select>
+        </div>
         <h3 data-text="appearance">Appearance</h3>
         <div class="rules-grid">
           <label class="field-check"><span data-text="feltTheme">Table felt</span>
@@ -1159,6 +1352,21 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
             </select>
           </label>
           <label class="switch-row"><input id="helpFourColor" type="checkbox"><span data-text="fourColor">4-Color suits</span></label>
+        </div>
+        <div class="shell-theme-group">
+          <span class="shell-theme-label" data-text="shellTheme">Background &amp; panel eye-care tint</span>
+          <div class="shell-swatches" id="helpShellSwatches" role="radiogroup" aria-label="Background & panel eye-care tint">
+            <button type="button" class="shell-swatch active" data-swatch="warm" role="radio" aria-checked="true" aria-label="Warm Cream" title="Warm Cream" style="--sw:#f4f1e8;--sw-ring:#38574a"></button>
+            <button type="button" class="shell-swatch" data-swatch="parchment" role="radio" aria-checked="false" aria-label="Soft Parchment" title="Soft Parchment" style="--sw:#ded8ca;--sw-ring:#284a3b"></button>
+            <button type="button" class="shell-swatch" data-swatch="moss" role="radio" aria-checked="false" aria-label="Forest Mist" title="Forest Mist" style="--sw:#d1ddd5;--sw-ring:#214836"></button>
+            <button type="button" class="shell-swatch" data-swatch="stone" role="radio" aria-checked="false" aria-label="Stone Gray" title="Stone Gray" style="--sw:#d7dcd9;--sw-ring:#254a3c"></button>
+            <button type="button" class="shell-swatch" data-swatch="pineDark" role="radio" aria-checked="false" aria-label="Pine Ink" title="Pine Ink" style="--sw:#17211d;--sw-ring:#83d4ad"></button>
+            <button type="button" class="shell-swatch" data-swatch="walnut" role="radio" aria-checked="false" aria-label="Walnut Dark" title="Walnut Dark" style="--sw:#1e1b18;--sw-ring:#85d1a9"></button>
+            <label class="shell-swatch-custom" for="helpShellColor" title="Custom color">
+              <input id="helpShellColor" type="color" value="#e6dfd3" aria-label="Custom background color">
+              <span class="shell-custom-dot" aria-hidden="true"></span>
+            </label>
+          </div>
         </div>
       </section>
 
@@ -1198,7 +1406,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre></details>
-        <a id="feedbackLink" class="more-apps-link" href="https://peterkuo.github.io/webApps/feedback/?app=durak&amp;v=v003&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedbackLink">Report an issue / feedback</a>
+        <a id="feedbackLink" class="more-apps-link" href="https://peterkuo.github.io/webApps/feedback/?app=durak&amp;v=v004&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedbackLink">Report an issue / feedback</a>
         <a id="moreAppsLink" class="more-apps-link" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">Explore other apps by TaiOne ↗</a>
       </footer>
     </div>
@@ -1219,7 +1427,7 @@ SOFTWARE.</pre></details>
   <!-- Non-shifting Top-Layer Manual Popover Toast -->
   <div id="appToast" class="app-toast" popover="manual" role="status" aria-live="polite"></div>
 <script>
-const RELEASE = 'v003';
+const RELEASE = 'v004';
 </script>
 <script>
 /*
@@ -1496,6 +1704,16 @@ const RELEASE = 'v003';
     author: 'I write under the pen name TaiOne, which sounds like Taiwan. Hope you enjoy these little tools.',
     feedbackLink: 'Report an issue / feedback',
     moreApps: 'Explore other apps by TaiOne ↗',
+    p2pLobbyTitle: 'Online Lobby',
+    shellTheme: 'Background & panel eye-care tint',
+    shellWarm: 'Warm Cream',
+    shellParchment: 'Soft Parchment',
+    shellMoss: 'Forest Mist',
+    shellStone: 'Stone Gray',
+    shellPineDark: 'Pine Ink',
+    shellWalnut: 'Walnut Dark',
+    shellCustom: 'Custom color',
+    resizeSidebar: 'Resize sidebar',
     fatalTitle: 'Unexpected error',
     resetAndReload: 'Reset & Refresh',
     reloadOnly: 'Refresh'
@@ -1753,6 +1971,16 @@ const RELEASE = 'v003';
       author: 'TaiOne，諧音「臺灣」。希望你喜歡這些小工具，也因此多喜歡臺灣一點。',
       feedbackLink: '回報問題／建議／敲碗',
       moreApps: '查看 TaiOne 的其他應用程式 ↗',
+      p2pLobbyTitle: '連線大廳',
+      shellTheme: '背景與功能區護眼配色',
+      shellWarm: '暖米白',
+      shellParchment: '柔暖羊皮紙',
+      shellMoss: '森霧淺綠',
+      shellStone: '霧石淺灰',
+      shellPineDark: '松林深墨',
+      shellWalnut: '胡桃暗木',
+      shellCustom: '自訂色票',
+      resizeSidebar: '調整右側欄寬度',
       fatalTitle: '發生非預期錯誤',
       resetAndReload: '重設設定並重新載入',
       reloadOnly: '重新載入'
@@ -1860,7 +2088,17 @@ const RELEASE = 'v003';
       fixedVersion: '此离线单文件 HTML 固定于当前版本，即使联网也不会自动更新。',
       author: 'TaiOne，谐音“台湾”。希望你喜欢这些小工具。',
       feedbackLink: '反馈问题／建议／许愿',
-      moreApps: '查看 TaiOne 的其他应用 ↗'
+      moreApps: '查看 TaiOne 的其他应用 ↗',
+      p2pLobbyTitle: '联机大厅',
+      shellTheme: '背景与功能区护眼配色',
+      shellWarm: '暖米白',
+      shellParchment: '柔暖羊皮纸',
+      shellMoss: '森雾浅绿',
+      shellStone: '雾石浅灰',
+      shellPineDark: '松林深墨',
+      shellWalnut: '胡桃暗木',
+      shellCustom: '自定义色板',
+      resizeSidebar: '调整右侧栏宽度'
     }),
     ja: makeLang({
       appTitle: 'ドゥラーク',
@@ -1901,7 +2139,17 @@ const RELEASE = 'v003';
       downloadHelp: '単一の HTML ファイルとして保存してオフラインで遊べます。',
       fixedVersion: 'このオフライン HTML ファイルは固定バージョンです。オンラインでも自動更新されません。',
       feedbackLink: '不具合報告・ご要望',
-      moreApps: 'TaiOne の他のアプリを見る ↗'
+      moreApps: 'TaiOne の他のアプリを見る ↗',
+      p2pLobbyTitle: 'オンラインロビー',
+      shellTheme: '背景・パネルの目に優しい配色',
+      shellWarm: 'ウォームクリーム',
+      shellParchment: 'ソフトパーチメント',
+      shellMoss: 'フォレストミスト',
+      shellStone: 'ストーングレー',
+      shellPineDark: 'パインインク',
+      shellWalnut: 'ウォールナット暗木',
+      shellCustom: 'カスタム色',
+      resizeSidebar: 'サイドバー幅を調整'
     }),
     ko: makeLang({
       appTitle: '두라크',
@@ -1937,7 +2185,17 @@ const RELEASE = 'v003';
       downloadHelp: '단일 HTML 파일로 저장하여 오프라인에서도 플레이할 수 있습니다.',
       fixedVersion: '이 오프라인 HTML 파일은 현재 버전에 고정되어 있습니다.',
       feedbackLink: '오류 신고 / 의견 보내기',
-      moreApps: 'TaiOne의 다른 앱 보기 ↗'
+      moreApps: 'TaiOne의 다른 앱 보기 ↗',
+      p2pLobbyTitle: '온라인 로비',
+      shellTheme: '배경 및 패널 눈 보호 색상',
+      shellWarm: '웜 크림',
+      shellParchment: '소프트 양피지',
+      shellMoss: '포레스트 미스트',
+      shellStone: '스톤 그레이',
+      shellPineDark: '파인 잉크',
+      shellWalnut: '월넛 다크',
+      shellCustom: '사용자 지정 색상',
+      resizeSidebar: '사이드바 너비 조절'
     }),
     es: makeLang({
       appTitle: 'Durak',
@@ -1967,7 +2225,17 @@ const RELEASE = 'v003';
       downloadHelp: 'Guarda un único archivo HTML para jugar sin conexión.',
       fixedVersion: 'Esta copia HTML sin conexión permanece fija en esta versión.',
       feedbackLink: 'Informar un problema / sugerencia',
-      moreApps: 'Ver otras apps de TaiOne ↗'
+      moreApps: 'Ver otras apps de TaiOne ↗',
+      p2pLobbyTitle: 'Sala en línea',
+      shellTheme: 'Tono suave para fondo y paneles',
+      shellWarm: 'Crema cálido',
+      shellParchment: 'Pergamino suave',
+      shellMoss: 'Niebla bosque',
+      shellStone: 'Gris piedra',
+      shellPineDark: 'Tinta pino',
+      shellWalnut: 'Nogal oscuro',
+      shellCustom: 'Color personalizado',
+      resizeSidebar: 'Ajustar ancho del panel'
     }),
     pt: makeLang({
       appTitle: 'Durak',
@@ -1997,7 +2265,17 @@ const RELEASE = 'v003';
       downloadHelp: 'Salve um único arquivo HTML para jogar offline.',
       fixedVersion: 'Esta cópia HTML offline é fixa nesta versão.',
       feedbackLink: 'Relatar problema / sugestão',
-      moreApps: 'Ver outros apps de TaiOne ↗'
+      moreApps: 'Ver outros apps de TaiOne ↗',
+      p2pLobbyTitle: 'Lobby Online',
+      shellTheme: 'Tom confortável de fundo e painéis',
+      shellWarm: 'Creme quente',
+      shellParchment: 'Pergaminho suave',
+      shellMoss: 'Névoa floresta',
+      shellStone: 'Cinza pedra',
+      shellPineDark: 'Tinta pinho',
+      shellWalnut: 'Nogueira escura',
+      shellCustom: 'Cor personalizada',
+      resizeSidebar: 'Ajustar largura da barra lateral'
     }),
     fr: makeLang({
       appTitle: 'Durak',
@@ -2027,7 +2305,17 @@ const RELEASE = 'v003';
       downloadHelp: 'Enregistrez un seul fichier HTML pour jouer hors ligne.',
       fixedVersion: 'Cette copie HTML hors ligne reste figée sur cette version.',
       feedbackLink: 'Signaler un problème / suggestion',
-      moreApps: 'Autres applications par TaiOne ↗'
+      moreApps: 'Autres applications par TaiOne ↗',
+      p2pLobbyTitle: 'Salon en ligne',
+      shellTheme: 'Teinte reposante (fond et panneaux)',
+      shellWarm: 'Crème chaude',
+      shellParchment: 'Parchemin doux',
+      shellMoss: 'Brume forêt',
+      shellStone: 'Gris pierre',
+      shellPineDark: 'Encre pin',
+      shellWalnut: 'Noyer sombre',
+      shellCustom: 'Couleur personnalisée',
+      resizeSidebar: 'Redimensionner la barre latérale'
     }),
     de: makeLang({
       appTitle: 'Durak',
@@ -2058,7 +2346,17 @@ const RELEASE = 'v003';
       downloadHelp: 'Speichert eine einzelne HTML-Datei für Offline-Spiele.',
       fixedVersion: 'Diese portable Offline-HTML-Datei bleibt auf dieser Version.',
       feedbackLink: 'Problem melden / Feedback',
-      moreApps: 'Weitere Apps von TaiOne ↗'
+      moreApps: 'Weitere Apps von TaiOne ↗',
+      p2pLobbyTitle: 'Online-Lobby',
+      shellTheme: 'Augenschonender Hintergrundton',
+      shellWarm: 'Warmes Creme',
+      shellParchment: 'Sanftes Pergament',
+      shellMoss: 'Waldnebel',
+      shellStone: 'Steingrau',
+      shellPineDark: 'Kieferntinte',
+      shellWalnut: 'Walnuss Dunkel',
+      shellCustom: 'Eigene Farbe',
+      resizeSidebar: 'Seitenleiste skalieren'
     }),
     it: makeLang({
       appTitle: 'Durak',
@@ -2088,7 +2386,17 @@ const RELEASE = 'v003';
       downloadHelp: 'Salva un unico file HTML portatile per giocare offline.',
       fixedVersion: 'Questa copia HTML offline resta fissa a questa versione.',
       feedbackLink: 'Segnala un problema / feedback',
-      moreApps: 'Scopri altre app di TaiOne ↗'
+      moreApps: 'Scopri altre app di TaiOne ↗',
+      p2pLobbyTitle: 'Lobby online',
+      shellTheme: 'Tinta riposante sfondo e pannelli',
+      shellWarm: 'Crema caldo',
+      shellParchment: 'Pergamena morbida',
+      shellMoss: 'Nebbia bosco',
+      shellStone: 'Grigio pietra',
+      shellPineDark: 'Inchiostro pino',
+      shellWalnut: 'Noce scuro',
+      shellCustom: 'Colore personalizzato',
+      resizeSidebar: 'Ridimensiona barra laterale'
     }),
     ru: makeLang({
       appTitle: 'Дурак',
@@ -2170,7 +2478,17 @@ const RELEASE = 'v003';
       downloadHelp: 'Сохраните один файл HTML для автономной игры без интернета.',
       fixedVersion: 'Эта офлайн-копия HTML зафиксирована на текущей версии.',
       feedbackLink: 'Сообщить об ошибке / идея',
-      moreApps: 'Другие приложения TaiOne ↗'
+      moreApps: 'Другие приложения TaiOne ↗',
+      p2pLobbyTitle: 'Онлайн-лобби',
+      shellTheme: 'Комфортный оттенок фона и панелей',
+      shellWarm: 'Тёплый крем',
+      shellParchment: 'Мягкий пергамент',
+      shellMoss: 'Лесной туман',
+      shellStone: 'Каменный серый',
+      shellPineDark: 'Хвойная тьма',
+      shellWalnut: 'Тёмный орех',
+      shellCustom: 'Свой цвет',
+      resizeSidebar: 'Изменить ширину боковой панели'
     }),
     tr: makeLang({
       appTitle: 'Durak',
@@ -2200,7 +2518,17 @@ const RELEASE = 'v003';
       downloadHelp: 'İnternetsiz oynamak için tek bir taşınabilir HTML dosyası kaydedin.',
       fixedVersion: 'Bu çevrimdışı HTML dosyası bu sürümde sabittir.',
       feedbackLink: 'Sorun bildir / öneri',
-      moreApps: 'TaiOne’un diğer uygulamaları ↗'
+      moreApps: 'TaiOne’un diğer uygulamaları ↗',
+      p2pLobbyTitle: 'Çevrimiçi Lobi',
+      shellTheme: 'Göz yormayan arka plan ve panel tonu',
+      shellWarm: 'Sıcak Krem',
+      shellParchment: 'Yumuşak Parşömen',
+      shellMoss: 'Orman Sisi',
+      shellStone: 'Taş Grisi',
+      shellPineDark: 'Çam Mürekkebi',
+      shellWalnut: 'Koyu Ceviz',
+      shellCustom: 'Özel renk',
+      resizeSidebar: 'Kenar çubuğunu yeniden boyutlandır'
     }),
     ar: makeLang({
       appTitle: 'دوراك',
@@ -2234,7 +2562,17 @@ const RELEASE = 'v003';
       downloadHelp: 'احفظ ملف HTML واحدًا للعب دون اتصال بالإنترنت.',
       fixedVersion: 'تبقى نسخة HTML هذه ثابتة على هذا الإصدار.',
       feedbackLink: 'الإبلاغ عن مشكلة / اقتراح',
-      moreApps: 'تطبيقات أخرى من TaiOne ↗'
+      moreApps: 'تطبيقات أخرى من TaiOne ↗',
+      p2pLobbyTitle: 'غرفة اللعب عبر الإنترنت',
+      shellTheme: 'لون مريح للعين للخلفية واللوحات',
+      shellWarm: 'كريمي دافئ',
+      shellParchment: 'رقّ ناعم',
+      shellMoss: 'ضباب الغابة',
+      shellStone: 'رمادي حجري',
+      shellPineDark: 'حبر الصنوبر',
+      shellWalnut: 'جوز داكن',
+      shellCustom: 'لون مخصص',
+      resizeSidebar: 'تغيير عرض الشريط الجانبي'
     }),
     hi: makeLang({
       appTitle: 'ड्यूरक',
@@ -2264,7 +2602,17 @@ const RELEASE = 'v003';
       downloadHelp: 'बिना इंटरनेट खेलने के लिए एक पोर्टेबल HTML फ़ाइल सहेजें।',
       fixedVersion: 'यह ऑफ़लाइन HTML फ़ाइल इस संस्करण पर स्थिर रहती है।',
       feedbackLink: 'समस्या / सुझाव भेजें',
-      moreApps: 'TaiOne के अन्य ऐप देखें ↗'
+      moreApps: 'TaiOne के अन्य ऐप देखें ↗',
+      p2pLobbyTitle: 'ऑनलाइन लॉबी',
+      shellTheme: 'आँखों के लिए आरामदेह पृष्ठभूमि रंग',
+      shellWarm: 'वॉर्म क्रीम',
+      shellParchment: 'सॉफ़्ट पार्चमेंट',
+      shellMoss: 'फ़ॉरेस्ट मिस्ट',
+      shellStone: 'स्टोन ग्रे',
+      shellPineDark: 'पाइन इंक',
+      shellWalnut: 'डार्क वॉलनट',
+      shellCustom: 'कस्टम रंग',
+      resizeSidebar: 'साइडबार की चौड़ाई बदलें'
     }),
     bn: makeLang({
       appTitle: 'ডুরাক',
@@ -2294,7 +2642,17 @@ const RELEASE = 'v003';
       downloadHelp: 'অফলাইনে খেলার জন্য একটি একক HTML ফাইল সংরক্ষণ করুন।',
       fixedVersion: 'এই অফলাইন HTML সংস্করণটি স্বয়ংক্রিয়ভাবে আপডেট হয় না।',
       feedbackLink: 'সমস্যা / মতামত জানান',
-      moreApps: 'TaiOne-এর অন্যান্য অ্যাপ দেখুন ↗'
+      moreApps: 'TaiOne-এর অন্যান্য অ্যাপ দেখুন ↗',
+      p2pLobbyTitle: 'অনলাইন লবি',
+      shellTheme: 'চোখ-আরামদায়ক পটভূমি ও প্যানেল রং',
+      shellWarm: 'ওয়ার্ম ক্রিম',
+      shellParchment: 'সফট পার্চমেন্ট',
+      shellMoss: 'ফরেস্ট মিস্ট',
+      shellStone: 'স্টোন গ্রে',
+      shellPineDark: 'পাইন ইঙ্ক',
+      shellWalnut: 'ডার্ক ওয়ালনাট',
+      shellCustom: 'কাস্টম রং',
+      resizeSidebar: 'সাইডবারের প্রস্থ পরিবর্তন করুন'
     }),
     id: makeLang({
       appTitle: 'Durak',
@@ -2324,7 +2682,17 @@ const RELEASE = 'v003';
       downloadHelp: 'Simpan satu file HTML portabel untuk bermain tanpa internet.',
       fixedVersion: 'Salinan HTML luring ini tetap pada versi saat ini.',
       feedbackLink: 'Laporkan masalah / saran',
-      moreApps: 'Lihat aplikasi lain oleh TaiOne ↗'
+      moreApps: 'Lihat aplikasi lain oleh TaiOne ↗',
+      p2pLobbyTitle: 'Lobi Online',
+      shellTheme: 'Warna latar & panel ramah mata',
+      shellWarm: 'Krem Hangat',
+      shellParchment: 'Perkamen Lembut',
+      shellMoss: 'Kabut Hutan',
+      shellStone: 'Abu Batu',
+      shellPineDark: 'Tinta Pinus',
+      shellWalnut: 'Kenari Gelap',
+      shellCustom: 'Warna kustom',
+      resizeSidebar: 'Ubah lebar panel samping'
     }),
     vi: makeLang({
       appTitle: 'Durak',
@@ -2354,7 +2722,17 @@ const RELEASE = 'v003';
       downloadHelp: 'Lưu một tệp HTML duy nhất để chơi khi không có mạng.',
       fixedVersion: 'Bản HTML ngoại tuyến này cố định ở phiên bản hiện tại.',
       feedbackLink: 'Báo lỗi / góp ý',
-      moreApps: 'Xem ứng dụng khác của TaiOne ↗'
+      moreApps: 'Xem ứng dụng khác của TaiOne ↗',
+      p2pLobbyTitle: 'Sảnh trực tuyến',
+      shellTheme: 'Tông màu dịu mắt nền & bảng điều khiển',
+      shellWarm: 'Kem ấm',
+      shellParchment: 'Giấy da dịu',
+      shellMoss: 'Sương rừng',
+      shellStone: 'Xám đá',
+      shellPineDark: 'Mực thông',
+      shellWalnut: 'Óc chó tối',
+      shellCustom: 'Màu tùy chỉnh',
+      resizeSidebar: 'Đổi chiều rộng thanh bên'
     }),
     th: makeLang({
       appTitle: 'ดูรัค',
@@ -2384,7 +2762,17 @@ const RELEASE = 'v003';
       downloadHelp: 'บันทึกไฟล์ HTML เดียวสำหรับเล่นแบบออฟไลน์ได้ทุกที่',
       fixedVersion: 'สำเนา HTML ออฟไลน์นี้คงอยู่ที่เวอร์ชันนี้เสมอ',
       feedbackLink: 'แจ้งปัญหา / ข้อเสนอแนะ',
-      moreApps: 'ดูแอปอื่นของ TaiOne ↗'
+      moreApps: 'ดูแอปอื่นของ TaiOne ↗',
+      p2pLobbyTitle: 'ล็อบบี้ออนไลน์',
+      shellTheme: 'โทนสีพื้นหลังและแผงถนอมสายตา',
+      shellWarm: 'ครีมอุ่น',
+      shellParchment: 'กระดาษไขนุ่ม',
+      shellMoss: 'หมอกป่า',
+      shellStone: 'เทาหิน',
+      shellPineDark: 'หมึกสน',
+      shellWalnut: 'วอลนัตเข้ม',
+      shellCustom: 'สีกำหนดเอง',
+      resizeSidebar: 'ปรับความกว้างแถบข้าง'
     })
   };
 
@@ -5463,6 +5851,9 @@ const RELEASE = 'v003';
   const prefs = {
     lang: saved.lang || 'auto',
     felt: saved.felt || 'pine',
+    shellTheme: saved.shellTheme || 'warm',
+    shellCustomColor: saved.shellCustomColor || '#e6dfd3',
+    sideWidth: Number.isFinite(Number(saved.sideWidth)) ? Number(saved.sideWidth) : null,
     fourColor: Boolean(saved.fourColor),
     sortMode: saved.sortMode || 'suit',
     aiLevel: (saved.aiLevel >= 1 && saved.aiLevel <= 6) ? saved.aiLevel : 4,
@@ -5574,6 +5965,9 @@ const RELEASE = 'v003';
     safeWriteStore({
       lang: prefs.lang,
       felt: prefs.felt,
+      shellTheme: prefs.shellTheme,
+      shellCustomColor: prefs.shellCustomColor,
+      sideWidth: prefs.sideWidth,
       fourColor: prefs.fourColor,
       sortMode: prefs.sortMode,
       aiLevel: prefs.aiLevel,
@@ -5679,7 +6073,119 @@ const RELEASE = 'v003';
     const resCloseBtn = document.getElementById('resultCloseBtn');
     if (resCloseBtn) resCloseBtn.setAttribute('aria-label', tr('close'));
 
+    const swatchKeys = {
+      warm: 'shellWarm',
+      parchment: 'shellParchment',
+      moss: 'shellMoss',
+      stone: 'shellStone',
+      pineDark: 'shellPineDark',
+      walnut: 'shellWalnut'
+    };
+    document.querySelectorAll('#helpShellSwatches .shell-swatch').forEach(btn => {
+      const label = tr(swatchKeys[btn.dataset.swatch] || 'shellWarm');
+      if (label) { btn.setAttribute('aria-label', label); btn.title = label; }
+    });
+    const shellGrp = document.getElementById('helpShellSwatches');
+    if (shellGrp) shellGrp.setAttribute('aria-label', tr('shellTheme'));
+    const customInp = document.getElementById('helpShellColor');
+    if (customInp) customInp.setAttribute('aria-label', tr('shellCustom'));
+    const customWrap = customInp && customInp.closest('.shell-swatch-custom');
+    if (customWrap) customWrap.title = tr('shellCustom');
+    const resizer = document.getElementById('paneResizer');
+    if (resizer) resizer.setAttribute('aria-label', tr('resizeSidebar'));
+
     renderAll();
+  }
+
+  const SHELL_PRESETS = {
+    warm: { tone: 'light', bg: '#f4f1e8' },
+    parchment: { tone: 'light', bg: '#ded8ca' },
+    moss: { tone: 'light', bg: '#d1ddd5' },
+    stone: { tone: 'light', bg: '#d7dcd9' },
+    pineDark: { tone: 'dark', bg: '#17211d' },
+    walnut: { tone: 'dark', bg: '#1e1b18' }
+  };
+  const SHELL_CUSTOM_VARS = ['--bg', '--surface', '--surface-2', '--line', '--ink', '--muted', '--accent', '--accent-ink', '--danger'];
+
+  function parseHexColor(hex) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '').trim());
+    if (!m) return null;
+    const v = parseInt(m[1], 16);
+    return [(v >> 16) & 255, (v >> 8) & 255, v & 255];
+  }
+  function rgbToHex(rgb) {
+    return '#' + rgb.map(n => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0')).join('');
+  }
+  function mixRgb(a, b, ratio) {
+    return [a[0] + (b[0] - a[0]) * ratio, a[1] + (b[1] - a[1]) * ratio, a[2] + (b[2] - a[2]) * ratio];
+  }
+  function relLum(rgb) {
+    const f = c => {
+      const s = c / 255;
+      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    };
+    return 0.2126 * f(rgb[0]) + 0.7152 * f(rgb[1]) + 0.0722 * f(rgb[2]);
+  }
+  function contrastRatio(a, b) {
+    const l1 = relLum(a), l2 = relLum(b);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+  function applyShellTheme() {
+    const root = document.documentElement;
+    const theme = prefs.shellTheme || 'warm';
+    const customHex = parseHexColor(prefs.shellCustomColor) ? prefs.shellCustomColor : '#e6dfd3';
+    for (const v of SHELL_CUSTOM_VARS) root.style.removeProperty(v);
+    let metaBg = '#f4f1e8';
+    if (theme === 'custom') {
+      const bg = parseHexColor(customHex);
+      const isDark = relLum(bg) < 0.25;
+      const white = [255, 255, 255], black = [0, 0, 0];
+      const surface = isDark ? mixRgb(bg, white, 0.065) : mixRgb(bg, white, relLum(bg) > 0.78 ? 0.55 : 0.28);
+      const surface2 = isDark ? mixRgb(bg, white, 0.13) : mixRgb(bg, black, 0.075);
+      const line = isDark ? mixRgb(bg, white, 0.26) : mixRgb(bg, black, 0.18);
+      let ink = isDark ? [237, 244, 240] : [22, 24, 21];
+      if (contrastRatio(ink, bg) < 7 || contrastRatio(ink, surface) < 7) {
+        ink = contrastRatio(white, bg) >= contrastRatio(black, bg) ? white : black;
+      }
+      const tone = relLum(ink) > 0.5 ? 'dark' : 'light';
+      let muted = mixRgb(ink, surface, 0.28);
+      if (contrastRatio(muted, surface) < 4.8) muted = mixRgb(ink, surface, 0.16);
+      root.dataset.shell = 'custom';
+      root.dataset.themeTone = tone;
+      root.style.setProperty('--bg', rgbToHex(bg));
+      root.style.setProperty('--surface', rgbToHex(surface));
+      root.style.setProperty('--surface-2', rgbToHex(surface2));
+      root.style.setProperty('--line', rgbToHex(line));
+      root.style.setProperty('--ink', rgbToHex(ink));
+      root.style.setProperty('--muted', rgbToHex(muted));
+      root.style.setProperty('--accent', tone === 'dark' ? '#83d4ad' : '#254a3c');
+      root.style.setProperty('--accent-ink', tone === 'dark' ? '#102019' : '#f7f9f8');
+      root.style.setProperty('--danger', tone === 'dark' ? '#ff8a80' : '#a8261c');
+      metaBg = rgbToHex(bg);
+    } else {
+      const preset = SHELL_PRESETS[theme] || SHELL_PRESETS.warm;
+      root.dataset.shell = SHELL_PRESETS[theme] ? theme : 'warm';
+      root.dataset.themeTone = preset.tone;
+      metaBg = preset.bg;
+    }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', metaBg);
+    const activeKey = theme === 'custom' ? 'custom' : (SHELL_PRESETS[theme] ? theme : 'warm');
+    document.querySelectorAll('#helpShellSwatches .shell-swatch').forEach(btn => {
+      const on = btn.dataset.swatch === activeKey;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-checked', String(on));
+    });
+    const customWrap = document.getElementById('helpShellColor')?.closest('.shell-swatch-custom');
+    if (customWrap) customWrap.classList.toggle('active', activeKey === 'custom');
+    const customInp = document.getElementById('helpShellColor');
+    if (customInp) customInp.value = customHex;
+  }
+  function trackerSuitColor(suit) {
+    if (prefs.fourColor) {
+      return ['var(--suit-club)', 'var(--suit-diamond)', 'var(--suit-red)', 'var(--suit-black)'][suit];
+    }
+    return suit === 1 || suit === 2 ? 'var(--suit-red)' : 'var(--suit-black)';
   }
 
   function applyAppearance() {
@@ -5692,6 +6198,7 @@ const RELEASE = 'v003';
     if (hfs) hfs.value = prefs.felt;
     if (fc) fc.checked = prefs.fourColor;
     if (hfc) hfc.checked = prefs.fourColor;
+    applyShellTheme();
   }
 
   // ---- Toast (Top-layer manual popover — zero layout shift) ----
@@ -6152,7 +6659,7 @@ const RELEASE = 'v003';
   function renderSuitColoredSpan(suit, text) {
     const span = document.createElement('span');
     span.textContent = text;
-    span.style.color = PC.suitColor(suit, prefs.fourColor);
+    span.style.color = trackerSuitColor(suit);
     return span;
   }
 
@@ -6580,7 +7087,7 @@ const RELEASE = 'v003';
       const sh = document.createElement('div');
       sh.className = 'dm-suit' + (isTrump ? ' is-trump-row' : '');
       sh.textContent = PC.SUIT_SYMBOLS[suit];
-      sh.style.color = PC.suitColor(suit, prefs.fourColor);
+      sh.style.color = trackerSuitColor(suit);
       mat.appendChild(sh);
 
       for (const f of faces) {
@@ -7593,6 +8100,23 @@ const RELEASE = 'v003';
     document.getElementById('helpFeltSelect').addEventListener('change', e => syncFelt(e.target.value));
     document.getElementById('fourColorToggle').addEventListener('change', e => syncFour(e.target.checked));
     document.getElementById('helpFourColor').addEventListener('change', e => syncFour(e.target.checked));
+    document.querySelectorAll('#helpShellSwatches .shell-swatch').forEach(btn => {
+      btn.addEventListener('click', () => {
+        prefs.shellTheme = btn.dataset.swatch;
+        persistPrefs();
+        applyShellTheme();
+      });
+    });
+    const shellColorInp = document.getElementById('helpShellColor');
+    if (shellColorInp) {
+      shellColorInp.addEventListener('input', e => {
+        prefs.shellTheme = 'custom';
+        prefs.shellCustomColor = e.target.value;
+        persistPrefs();
+        applyShellTheme();
+      });
+    }
+    initSidebarResizer();
 
     // IO & Puzzles & Share
     document.getElementById('ioBtn').addEventListener('click', openIoDialog);
@@ -7628,6 +8152,62 @@ const RELEASE = 'v003';
       }
     });
     window.addEventListener('pagehide', cleanupAll);
+  }
+
+  // ---- Desktop Sidebar Resizer (300px .. min(640px, 50vw)) ----
+  function initSidebarResizer() {
+    const resizer = document.getElementById('paneResizer');
+    const shell = document.querySelector('.app-shell');
+    if (!resizer || !shell) return;
+    const DEFAULT_W = 344;
+    const clampW = w => {
+      const maxW = Math.max(300, Math.min(640, Math.floor(window.innerWidth * 0.5)));
+      return { val: Math.max(300, Math.min(maxW, Math.round(w))), maxW };
+    };
+    const applyW = (w, persist) => {
+      const { val, maxW } = clampW(w);
+      shell.style.setProperty('--side-w', val + 'px');
+      resizer.setAttribute('aria-valuemax', String(maxW));
+      resizer.setAttribute('aria-valuenow', String(val));
+      if (persist) { prefs.sideWidth = val; persistPrefs(); }
+    };
+    applyW(prefs.sideWidth != null ? prefs.sideWidth : DEFAULT_W, false);
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 960) applyW(prefs.sideWidth != null ? prefs.sideWidth : DEFAULT_W, false);
+    });
+    let dragging = false;
+    resizer.addEventListener('pointerdown', e => {
+      if (window.innerWidth < 960) return;
+      dragging = true;
+      document.body.classList.add('resizing-sidebar');
+      try { resizer.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+      e.preventDefault();
+    });
+    resizer.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      const rect = shell.getBoundingClientRect();
+      const raw = document.documentElement.dir === 'rtl' ? (e.clientX - rect.left - 8) : (rect.right - e.clientX - 8);
+      applyW(raw, false);
+    });
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      document.body.classList.remove('resizing-sidebar');
+      const cur = Number(resizer.getAttribute('aria-valuenow')) || DEFAULT_W;
+      applyW(cur, true);
+    };
+    resizer.addEventListener('pointerup', endDrag);
+    resizer.addEventListener('pointercancel', endDrag);
+    resizer.addEventListener('dblclick', () => applyW(DEFAULT_W, true));
+    resizer.addEventListener('keydown', e => {
+      const cur = Number(resizer.getAttribute('aria-valuenow')) || DEFAULT_W;
+      const step = e.shiftKey ? 32 : 16;
+      const rtl = document.documentElement.dir === 'rtl';
+      if (e.key === 'ArrowLeft') { e.preventDefault(); applyW(cur + (rtl ? -step : step), true); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); applyW(cur + (rtl ? step : -step), true); }
+      else if (e.key === 'Home') { e.preventDefault(); applyW(300, true); }
+      else if (e.key === 'End') { e.preventDefault(); applyW(640, true); }
+    });
   }
 
   // ---- Public API (for E2E, testing, and site.js refresh guard) ----

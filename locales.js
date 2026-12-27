@@ -272,6 +272,16 @@
     author: 'I write under the pen name TaiOne, which sounds like Taiwan. Hope you enjoy these little tools.',
     feedbackLink: 'Report an issue / feedback',
     moreApps: 'Explore other apps by TaiOne ↗',
+    p2pLobbyTitle: 'Online Lobby',
+    shellTheme: 'Background & panel eye-care tint',
+    shellWarm: 'Warm Cream',
+    shellParchment: 'Soft Parchment',
+    shellMoss: 'Forest Mist',
+    shellStone: 'Stone Gray',
+    shellPineDark: 'Pine Ink',
+    shellWalnut: 'Walnut Dark',
+    shellCustom: 'Custom color',
+    resizeSidebar: 'Resize sidebar',
     fatalTitle: 'Unexpected error',
     resetAndReload: 'Reset & Refresh',
     reloadOnly: 'Refresh'
@@ -529,6 +539,16 @@
       author: 'TaiOne，諧音「臺灣」。希望你喜歡這些小工具，也因此多喜歡臺灣一點。',
       feedbackLink: '回報問題／建議／敲碗',
       moreApps: '查看 TaiOne 的其他應用程式 ↗',
+      p2pLobbyTitle: '連線大廳',
+      shellTheme: '背景與功能區護眼配色',
+      shellWarm: '暖米白',
+      shellParchment: '柔暖羊皮紙',
+      shellMoss: '森霧淺綠',
+      shellStone: '霧石淺灰',
+      shellPineDark: '松林深墨',
+      shellWalnut: '胡桃暗木',
+      shellCustom: '自訂色票',
+      resizeSidebar: '調整右側欄寬度',
       fatalTitle: '發生非預期錯誤',
       resetAndReload: '重設設定並重新載入',
       reloadOnly: '重新載入'
@@ -636,7 +656,17 @@
       fixedVersion: '此离线单文件 HTML 固定于当前版本，即使联网也不会自动更新。',
       author: 'TaiOne，谐音“台湾”。希望你喜欢这些小工具。',
       feedbackLink: '反馈问题／建议／许愿',
-      moreApps: '查看 TaiOne 的其他应用 ↗'
+      moreApps: '查看 TaiOne 的其他应用 ↗',
+      p2pLobbyTitle: '联机大厅',
+      shellTheme: '背景与功能区护眼配色',
+      shellWarm: '暖米白',
+      shellParchment: '柔暖羊皮纸',
+      shellMoss: '森雾浅绿',
+      shellStone: '雾石浅灰',
+      shellPineDark: '松林深墨',
+      shellWalnut: '胡桃暗木',
+      shellCustom: '自定义色板',
+      resizeSidebar: '调整右侧栏宽度'
     }),
     ja: makeLang({
       appTitle: 'ドゥラーク',
@@ -677,7 +707,17 @@
       downloadHelp: '単一の HTML ファイルとして保存してオフラインで遊べます。',
       fixedVersion: 'このオフライン HTML ファイルは固定バージョンです。オンラインでも自動更新されません。',
       feedbackLink: '不具合報告・ご要望',
-      moreApps: 'TaiOne の他のアプリを見る ↗'
+      moreApps: 'TaiOne の他のアプリを見る ↗',
+      p2pLobbyTitle: 'オンラインロビー',
+      shellTheme: '背景・パネルの目に優しい配色',
+      shellWarm: 'ウォームクリーム',
+      shellParchment: 'ソフトパーチメント',
+      shellMoss: 'フォレストミスト',
+      shellStone: 'ストーングレー',
+      shellPineDark: 'パインインク',
+      shellWalnut: 'ウォールナット暗木',
+      shellCustom: 'カスタム色',
+      resizeSidebar: 'サイドバー幅を調整'
     }),
     ko: makeLang({
       appTitle: '두라크',
@@ -713,7 +753,17 @@
       downloadHelp: '단일 HTML 파일로 저장하여 오프라인에서도 플레이할 수 있습니다.',
       fixedVersion: '이 오프라인 HTML 파일은 현재 버전에 고정되어 있습니다.',
       feedbackLink: '오류 신고 / 의견 보내기',
-      moreApps: 'TaiOne의 다른 앱 보기 ↗'
+      moreApps: 'TaiOne의 다른 앱 보기 ↗',
+      p2pLobbyTitle: '온라인 로비',
+      shellTheme: '배경 및 패널 눈 보호 색상',
+      shellWarm: '웜 크림',
+      shellParchment: '소프트 양피지',
+      shellMoss: '포레스트 미스트',
+      shellStone: '스톤 그레이',
+      shellPineDark: '파인 잉크',
+      shellWalnut: '월넛 다크',
+      shellCustom: '사용자 지정 색상',
+      resizeSidebar: '사이드바 너비 조절'
     }),
     es: makeLang({
       appTitle: 'Durak',
@@ -743,7 +793,17 @@
       downloadHelp: 'Guarda un único archivo HTML para jugar sin conexión.',
       fixedVersion: 'Esta copia HTML sin conexión permanece fija en esta versión.',
       feedbackLink: 'Informar un problema / sugerencia',
-      moreApps: 'Ver otras apps de TaiOne ↗'
+      moreApps: 'Ver otras apps de TaiOne ↗',
+      p2pLobbyTitle: 'Sala en línea',
+      shellTheme: 'Tono suave para fondo y paneles',
+      shellWarm: 'Crema cálido',
+      shellParchment: 'Pergamino suave',
+      shellMoss: 'Niebla bosque',
+      shellStone: 'Gris piedra',
+      shellPineDark: 'Tinta pino',
+      shellWalnut: 'Nogal oscuro',
+      shellCustom: 'Color personalizado',
+      resizeSidebar: 'Ajustar ancho del panel'
     }),
     pt: makeLang({
       appTitle: 'Durak',
@@ -773,7 +833,17 @@
       downloadHelp: 'Salve um único arquivo HTML para jogar offline.',
       fixedVersion: 'Esta cópia HTML offline é fixa nesta versão.',
       feedbackLink: 'Relatar problema / sugestão',
-      moreApps: 'Ver outros apps de TaiOne ↗'
+      moreApps: 'Ver outros apps de TaiOne ↗',
+      p2pLobbyTitle: 'Lobby Online',
+      shellTheme: 'Tom confortável de fundo e painéis',
+      shellWarm: 'Creme quente',
+      shellParchment: 'Pergaminho suave',
+      shellMoss: 'Névoa floresta',
+      shellStone: 'Cinza pedra',
+      shellPineDark: 'Tinta pinho',
+      shellWalnut: 'Nogueira escura',
+      shellCustom: 'Cor personalizada',
+      resizeSidebar: 'Ajustar largura da barra lateral'
     }),
     fr: makeLang({
       appTitle: 'Durak',
@@ -803,7 +873,17 @@
       downloadHelp: 'Enregistrez un seul fichier HTML pour jouer hors ligne.',
       fixedVersion: 'Cette copie HTML hors ligne reste figée sur cette version.',
       feedbackLink: 'Signaler un problème / suggestion',
-      moreApps: 'Autres applications par TaiOne ↗'
+      moreApps: 'Autres applications par TaiOne ↗',
+      p2pLobbyTitle: 'Salon en ligne',
+      shellTheme: 'Teinte reposante (fond et panneaux)',
+      shellWarm: 'Crème chaude',
+      shellParchment: 'Parchemin doux',
+      shellMoss: 'Brume forêt',
+      shellStone: 'Gris pierre',
+      shellPineDark: 'Encre pin',
+      shellWalnut: 'Noyer sombre',
+      shellCustom: 'Couleur personnalisée',
+      resizeSidebar: 'Redimensionner la barre latérale'
     }),
     de: makeLang({
       appTitle: 'Durak',
@@ -834,7 +914,17 @@
       downloadHelp: 'Speichert eine einzelne HTML-Datei für Offline-Spiele.',
       fixedVersion: 'Diese portable Offline-HTML-Datei bleibt auf dieser Version.',
       feedbackLink: 'Problem melden / Feedback',
-      moreApps: 'Weitere Apps von TaiOne ↗'
+      moreApps: 'Weitere Apps von TaiOne ↗',
+      p2pLobbyTitle: 'Online-Lobby',
+      shellTheme: 'Augenschonender Hintergrundton',
+      shellWarm: 'Warmes Creme',
+      shellParchment: 'Sanftes Pergament',
+      shellMoss: 'Waldnebel',
+      shellStone: 'Steingrau',
+      shellPineDark: 'Kieferntinte',
+      shellWalnut: 'Walnuss Dunkel',
+      shellCustom: 'Eigene Farbe',
+      resizeSidebar: 'Seitenleiste skalieren'
     }),
     it: makeLang({
       appTitle: 'Durak',
@@ -864,7 +954,17 @@
       downloadHelp: 'Salva un unico file HTML portatile per giocare offline.',
       fixedVersion: 'Questa copia HTML offline resta fissa a questa versione.',
       feedbackLink: 'Segnala un problema / feedback',
-      moreApps: 'Scopri altre app di TaiOne ↗'
+      moreApps: 'Scopri altre app di TaiOne ↗',
+      p2pLobbyTitle: 'Lobby online',
+      shellTheme: 'Tinta riposante sfondo e pannelli',
+      shellWarm: 'Crema caldo',
+      shellParchment: 'Pergamena morbida',
+      shellMoss: 'Nebbia bosco',
+      shellStone: 'Grigio pietra',
+      shellPineDark: 'Inchiostro pino',
+      shellWalnut: 'Noce scuro',
+      shellCustom: 'Colore personalizzato',
+      resizeSidebar: 'Ridimensiona barra laterale'
     }),
     ru: makeLang({
       appTitle: 'Дурак',
@@ -946,7 +1046,17 @@
       downloadHelp: 'Сохраните один файл HTML для автономной игры без интернета.',
       fixedVersion: 'Эта офлайн-копия HTML зафиксирована на текущей версии.',
       feedbackLink: 'Сообщить об ошибке / идея',
-      moreApps: 'Другие приложения TaiOne ↗'
+      moreApps: 'Другие приложения TaiOne ↗',
+      p2pLobbyTitle: 'Онлайн-лобби',
+      shellTheme: 'Комфортный оттенок фона и панелей',
+      shellWarm: 'Тёплый крем',
+      shellParchment: 'Мягкий пергамент',
+      shellMoss: 'Лесной туман',
+      shellStone: 'Каменный серый',
+      shellPineDark: 'Хвойная тьма',
+      shellWalnut: 'Тёмный орех',
+      shellCustom: 'Свой цвет',
+      resizeSidebar: 'Изменить ширину боковой панели'
     }),
     tr: makeLang({
       appTitle: 'Durak',
@@ -976,7 +1086,17 @@
       downloadHelp: 'İnternetsiz oynamak için tek bir taşınabilir HTML dosyası kaydedin.',
       fixedVersion: 'Bu çevrimdışı HTML dosyası bu sürümde sabittir.',
       feedbackLink: 'Sorun bildir / öneri',
-      moreApps: 'TaiOne’un diğer uygulamaları ↗'
+      moreApps: 'TaiOne’un diğer uygulamaları ↗',
+      p2pLobbyTitle: 'Çevrimiçi Lobi',
+      shellTheme: 'Göz yormayan arka plan ve panel tonu',
+      shellWarm: 'Sıcak Krem',
+      shellParchment: 'Yumuşak Parşömen',
+      shellMoss: 'Orman Sisi',
+      shellStone: 'Taş Grisi',
+      shellPineDark: 'Çam Mürekkebi',
+      shellWalnut: 'Koyu Ceviz',
+      shellCustom: 'Özel renk',
+      resizeSidebar: 'Kenar çubuğunu yeniden boyutlandır'
     }),
     ar: makeLang({
       appTitle: 'دوراك',
@@ -1010,7 +1130,17 @@
       downloadHelp: 'احفظ ملف HTML واحدًا للعب دون اتصال بالإنترنت.',
       fixedVersion: 'تبقى نسخة HTML هذه ثابتة على هذا الإصدار.',
       feedbackLink: 'الإبلاغ عن مشكلة / اقتراح',
-      moreApps: 'تطبيقات أخرى من TaiOne ↗'
+      moreApps: 'تطبيقات أخرى من TaiOne ↗',
+      p2pLobbyTitle: 'غرفة اللعب عبر الإنترنت',
+      shellTheme: 'لون مريح للعين للخلفية واللوحات',
+      shellWarm: 'كريمي دافئ',
+      shellParchment: 'رقّ ناعم',
+      shellMoss: 'ضباب الغابة',
+      shellStone: 'رمادي حجري',
+      shellPineDark: 'حبر الصنوبر',
+      shellWalnut: 'جوز داكن',
+      shellCustom: 'لون مخصص',
+      resizeSidebar: 'تغيير عرض الشريط الجانبي'
     }),
     hi: makeLang({
       appTitle: 'ड्यूरक',
@@ -1040,7 +1170,17 @@
       downloadHelp: 'बिना इंटरनेट खेलने के लिए एक पोर्टेबल HTML फ़ाइल सहेजें।',
       fixedVersion: 'यह ऑफ़लाइन HTML फ़ाइल इस संस्करण पर स्थिर रहती है।',
       feedbackLink: 'समस्या / सुझाव भेजें',
-      moreApps: 'TaiOne के अन्य ऐप देखें ↗'
+      moreApps: 'TaiOne के अन्य ऐप देखें ↗',
+      p2pLobbyTitle: 'ऑनलाइन लॉबी',
+      shellTheme: 'आँखों के लिए आरामदेह पृष्ठभूमि रंग',
+      shellWarm: 'वॉर्म क्रीम',
+      shellParchment: 'सॉफ़्ट पार्चमेंट',
+      shellMoss: 'फ़ॉरेस्ट मिस्ट',
+      shellStone: 'स्टोन ग्रे',
+      shellPineDark: 'पाइन इंक',
+      shellWalnut: 'डार्क वॉलनट',
+      shellCustom: 'कस्टम रंग',
+      resizeSidebar: 'साइडबार की चौड़ाई बदलें'
     }),
     bn: makeLang({
       appTitle: 'ডুরাক',
@@ -1070,7 +1210,17 @@
       downloadHelp: 'অফলাইনে খেলার জন্য একটি একক HTML ফাইল সংরক্ষণ করুন।',
       fixedVersion: 'এই অফলাইন HTML সংস্করণটি স্বয়ংক্রিয়ভাবে আপডেট হয় না।',
       feedbackLink: 'সমস্যা / মতামত জানান',
-      moreApps: 'TaiOne-এর অন্যান্য অ্যাপ দেখুন ↗'
+      moreApps: 'TaiOne-এর অন্যান্য অ্যাপ দেখুন ↗',
+      p2pLobbyTitle: 'অনলাইন লবি',
+      shellTheme: 'চোখ-আরামদায়ক পটভূমি ও প্যানেল রং',
+      shellWarm: 'ওয়ার্ম ক্রিম',
+      shellParchment: 'সফট পার্চমেন্ট',
+      shellMoss: 'ফরেস্ট মিস্ট',
+      shellStone: 'স্টোন গ্রে',
+      shellPineDark: 'পাইন ইঙ্ক',
+      shellWalnut: 'ডার্ক ওয়ালনাট',
+      shellCustom: 'কাস্টম রং',
+      resizeSidebar: 'সাইডবারের প্রস্থ পরিবর্তন করুন'
     }),
     id: makeLang({
       appTitle: 'Durak',
@@ -1100,7 +1250,17 @@
       downloadHelp: 'Simpan satu file HTML portabel untuk bermain tanpa internet.',
       fixedVersion: 'Salinan HTML luring ini tetap pada versi saat ini.',
       feedbackLink: 'Laporkan masalah / saran',
-      moreApps: 'Lihat aplikasi lain oleh TaiOne ↗'
+      moreApps: 'Lihat aplikasi lain oleh TaiOne ↗',
+      p2pLobbyTitle: 'Lobi Online',
+      shellTheme: 'Warna latar & panel ramah mata',
+      shellWarm: 'Krem Hangat',
+      shellParchment: 'Perkamen Lembut',
+      shellMoss: 'Kabut Hutan',
+      shellStone: 'Abu Batu',
+      shellPineDark: 'Tinta Pinus',
+      shellWalnut: 'Kenari Gelap',
+      shellCustom: 'Warna kustom',
+      resizeSidebar: 'Ubah lebar panel samping'
     }),
     vi: makeLang({
       appTitle: 'Durak',
@@ -1130,7 +1290,17 @@
       downloadHelp: 'Lưu một tệp HTML duy nhất để chơi khi không có mạng.',
       fixedVersion: 'Bản HTML ngoại tuyến này cố định ở phiên bản hiện tại.',
       feedbackLink: 'Báo lỗi / góp ý',
-      moreApps: 'Xem ứng dụng khác của TaiOne ↗'
+      moreApps: 'Xem ứng dụng khác của TaiOne ↗',
+      p2pLobbyTitle: 'Sảnh trực tuyến',
+      shellTheme: 'Tông màu dịu mắt nền & bảng điều khiển',
+      shellWarm: 'Kem ấm',
+      shellParchment: 'Giấy da dịu',
+      shellMoss: 'Sương rừng',
+      shellStone: 'Xám đá',
+      shellPineDark: 'Mực thông',
+      shellWalnut: 'Óc chó tối',
+      shellCustom: 'Màu tùy chỉnh',
+      resizeSidebar: 'Đổi chiều rộng thanh bên'
     }),
     th: makeLang({
       appTitle: 'ดูรัค',
@@ -1160,7 +1330,17 @@
       downloadHelp: 'บันทึกไฟล์ HTML เดียวสำหรับเล่นแบบออฟไลน์ได้ทุกที่',
       fixedVersion: 'สำเนา HTML ออฟไลน์นี้คงอยู่ที่เวอร์ชันนี้เสมอ',
       feedbackLink: 'แจ้งปัญหา / ข้อเสนอแนะ',
-      moreApps: 'ดูแอปอื่นของ TaiOne ↗'
+      moreApps: 'ดูแอปอื่นของ TaiOne ↗',
+      p2pLobbyTitle: 'ล็อบบี้ออนไลน์',
+      shellTheme: 'โทนสีพื้นหลังและแผงถนอมสายตา',
+      shellWarm: 'ครีมอุ่น',
+      shellParchment: 'กระดาษไขนุ่ม',
+      shellMoss: 'หมอกป่า',
+      shellStone: 'เทาหิน',
+      shellPineDark: 'หมึกสน',
+      shellWalnut: 'วอลนัตเข้ม',
+      shellCustom: 'สีกำหนดเอง',
+      resizeSidebar: 'ปรับความกว้างแถบข้าง'
     })
   };
 

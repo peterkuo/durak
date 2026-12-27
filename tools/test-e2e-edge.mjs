@@ -99,6 +99,7 @@ async function openTab(targetUrl) {
   const info = await res.json();
   const c = new CDPClient(info.webSocketDebuggerUrl);
   await c.ready;
+  await c.send('Browser.setDownloadBehavior', { behavior: 'deny' }).catch(() => {});
   await c.send('Runtime.enable');
   await c.send('Page.enable');
   openClients.push(c);
@@ -168,6 +169,33 @@ try {
   assert.equal(dInfo.evalTagName, 'BUTTON', 'Eval status pill must be an interactive <button>');
   assert.equal(dInfo.modeBadgeTagName, 'BUTTON', 'Mode badge must be an interactive <button>');
   assert.equal(dInfo.pcardPointerEvents, 'none', 'Card SVG must use pointer-events: none');
+
+  // R100: language selector moved inside Help dialog; R163 shell swatches + dark mode; sidebar resizer
+  const r163AndResizer = await desk.client.eval(`(() => {
+    const langInHeader = !!document.querySelector('header #language');
+    const langInHelp = !!document.querySelector('#helpDialog #language');
+    const resizer = document.getElementById('paneResizer');
+    document.querySelector('#helpShellSwatches .shell-swatch[data-swatch="pineDark"]').click();
+    const darkTone = document.documentElement.dataset.themeTone;
+    const darkCellBg = getComputedStyle(document.querySelector('#deckMatrix .dm-cell.unseen')).backgroundColor;
+    document.querySelector('#helpShellSwatches .shell-swatch[data-swatch="warm"]').click();
+    const lightTone = document.documentElement.dataset.themeTone;
+    // Test resizer keyboard resize & double-click reset
+    resizer.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', shiftKey: true, bubbles: true }));
+    resizer.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', shiftKey: true, bubbles: true }));
+    const widenedVal = Number(resizer.getAttribute('aria-valuenow'));
+    resizer.dispatchEvent(new MouseEvent('dblclick', { bubbles: true }));
+    const resetVal = Number(resizer.getAttribute('aria-valuenow'));
+    return { langInHeader, langInHelp, darkTone, darkCellBg, lightTone, widenedVal, resetVal, containerType: getComputedStyle(document.getElementById('paneSide')).containerType };
+  })()`);
+  assert.equal(r163AndResizer.langInHeader, false, 'R100: #language must not stay in header');
+  assert.equal(r163AndResizer.langInHelp, true, 'R100: #language must reside inside #helpDialog');
+  assert.equal(r163AndResizer.darkTone, 'dark', 'R163 pineDark must activate dark tone');
+  assert.notEqual(r163AndResizer.darkCellBg, 'rgb(255, 255, 255)', 'R163 dark mode unseen tracker cell must not be pure white');
+  assert.equal(r163AndResizer.lightTone, 'light');
+  assert.ok(r163AndResizer.widenedVal >= 400, `Sidebar resizer ArrowLeft must widen panel (got ${r163AndResizer.widenedVal})`);
+  assert.equal(r163AndResizer.resetVal, 344, 'Sidebar resizer dblclick must reset to 344px');
+  assert.equal(r163AndResizer.containerType, 'inline-size', 'Sidebar must enable container-type: inline-size');
   assert.match(dInfo.undoText, /悔棋/);
   assert.match(dInfo.fwdText, /前進/);
   assert.doesNotMatch(dInfo.fwdText, /重做/);
@@ -303,11 +331,12 @@ try {
   await wait(180);
   assert.equal(await desk.client.eval(`document.getElementById('ioDialog').open`), false);
 
-  // Empty room code Join must emit Toast feedback!
+  // Empty room code Join must emit Toast feedback & Online Lobby heading must show!
   await desk.client.eval(`document.getElementById('modeBtn').click()`);
   await wait(150);
   await desk.client.eval(`document.querySelector('#modeSegRow .seg-btn[data-mode="p2p"]').click()`);
   await wait(100);
+  assert.match(await desk.client.eval(`document.querySelector('#p2pLobbyBox .p2p-lobby-title')?.textContent || ''`), /連線大廳/);
   await desk.client.eval(`document.getElementById('joinRoomInput').value = ''; document.getElementById('joinRoomBtn').click()`);
   await wait(120);
   assert.ok((await desk.client.eval(`document.getElementById('appToast').textContent`)).length > 0, 'Empty room Join must emit Toast');

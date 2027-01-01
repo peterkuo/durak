@@ -133,7 +133,7 @@ try {
     trumpSvg: document.querySelectorAll('#trumpUnderCard svg.pcard-svg').length,
     undoText: document.getElementById('undoBtn')?.textContent,
     fwdText: document.getElementById('redoBtn')?.textContent,
-    moreAppsHref: document.getElementById('moreAppsLink')?.href,
+    moreAppsHref: document.getElementById('moreApps')?.href,
     feedbackHref: document.getElementById('feedbackLink')?.href,
     cells: document.querySelectorAll('#deckMatrix .dm-cell').length,
     firstSuitIsTrump: document.querySelector('#deckMatrix .dm-suit')?.classList.contains('is-trump-row'),

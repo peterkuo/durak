@@ -945,7 +945,8 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
 @media (prefers-reduced-motion: reduce) {
   .card-btn, .seat-chip, .status-pill { transition: none !important; }
 }
-</style>
+
+.table-felt[data-ai-waiting="1"] { cursor: pointer; }</style>
 </head>
 <body>
   <div class="app-shell">
@@ -954,7 +955,7 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
       <div class="brand-row">
         <h1 id="appTitle" class="app-title" data-text="appTitle">Durak</h1>
         <button id="modeBadge" type="button" class="mode-badge" aria-haspopup="dialog" data-text="modeSolo">Solo vs AI</button>
-        <span id="version" class="version-tag" dir="ltr">v004 by TaiOne</span>
+        <span id="version" class="version-tag" dir="ltr">v005 by TaiOne</span>
       </div>
       <div class="top-controls">
         <select id="levelSelect" class="ctrl-select level-select" aria-label="AI Difficulty"></select>
@@ -1352,6 +1353,13 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
             </select>
           </label>
           <label class="switch-row"><input id="helpFourColor" type="checkbox"><span data-text="fourColor">4-Color suits</span></label>
+          <label class="field-check"><span data-text="aiSpeed">AI speed</span>
+            <select id="helpAiSpeedSelect" class="ctrl-select">
+              <option value="slow" data-text="speedSlow">Slow (1.4s)</option>
+              <option value="normal" data-text="speedNormal">Normal (0.9s)</option>
+              <option value="fast" data-text="speedFast">Fast (0.45s)</option>
+            </select>
+          </label>
         </div>
         <div class="shell-theme-group">
           <span class="shell-theme-label" data-text="shellTheme">Background &amp; panel eye-care tint</span>
@@ -1407,7 +1415,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre></details>
         <a id="feedbackLink" class="more-apps-link" href="https://peterkuo.github.io/webApps/feedback/?app=durak&amp;v=v004&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedbackLink">Report an issue / feedback</a>
-        <a id="moreAppsLink" class="more-apps-link" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">Explore other apps by TaiOne ↗</a>
+        <a id="moreApps" class="more-apps-link" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">Explore other apps by TaiOne ↗</a>
       </footer>
     </div>
   </dialog>
@@ -1427,7 +1435,7 @@ SOFTWARE.</pre></details>
   <!-- Non-shifting Top-Layer Manual Popover Toast -->
   <div id="appToast" class="app-toast" popover="manual" role="status" aria-live="polite"></div>
 <script>
-const RELEASE = 'v004';
+const RELEASE = 'v005';
 </script>
 <script>
 /*
@@ -1657,6 +1665,10 @@ const RELEASE = 'v004';
     feltLinen: 'Warm Linen',
     feltNavy: 'Deep Navy',
     feltDark: 'Low-Glare Dark',
+    aiSpeed: 'AI speed',
+    speedSlow: 'Slow (1.4s)',
+    speedNormal: 'Normal (0.9s)',
+    speedFast: 'Fast (0.45s)',
     fourColor: '4-Color suits (colorblind-friendly)',
     applyStart: 'Apply & Start',
     ioHint: 'Copy or download the game record, or paste a saved DURAK-RECORD v1 text below to restore directly.',
@@ -1924,6 +1936,10 @@ const RELEASE = 'v004';
       feltLinen: '暖麻米',
       feltNavy: '深海軍藍',
       feltDark: '低對比暗色',
+      aiSpeed: '電腦出牌速度',
+      speedSlow: '慢（1.4秒）',
+      speedNormal: '適中（0.9秒）',
+      speedFast: '快（0.45秒）',
       fourColor: '四色花色（色盲友善）',
       applyStart: '套用並開局',
       ioHint: '複製或下載牌譜，或直接貼上 DURAK-RECORD v1 牌譜文字還原牌局。',
@@ -6198,6 +6214,8 @@ const RELEASE = 'v004';
     if (hfs) hfs.value = prefs.felt;
     if (fc) fc.checked = prefs.fourColor;
     if (hfc) hfc.checked = prefs.fourColor;
+    const sp = document.getElementById('helpAiSpeedSelect');
+    if (sp) sp.value = prefs.aiSpeed || 'normal';
     applyShellTheme();
   }
 
@@ -6458,8 +6476,32 @@ const RELEASE = 'v004';
     return idx >= 0 ? idx : 0;
   }
 
+  let aiPendingRun = null;
+  const AI_SPEED_MS = { slow: 1400, normal: 900, fast: 450 };
+  function currentAiDelay() { return AI_SPEED_MS[prefs.aiSpeed] || AI_SPEED_MS.normal; }
+  function setAiWaitingFlag(waiting) {
+    const felt = document.querySelector('.table-felt');
+    if (!felt) return;
+    if (waiting) felt.dataset.aiWaiting = '1';
+    else delete felt.dataset.aiWaiting;
+  }
+  function flushPendingPacing() {
+    if (aiTimer && aiPendingRun) {
+      const fn = aiPendingRun;
+      clearTimeout(aiTimer);
+      aiTimer = null;
+      aiPendingRun = null;
+      setAiWaitingFlag(false);
+      fn();
+      return true;
+    }
+    return false;
+  }
+
   function scheduleAiIfNeeded() {
     if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+    aiPendingRun = null;
+    setAiWaitingFlag(false);
     if (!state || state.phase === 'finished' || pendingCurtain || isSpectator) return;
     if (appMode === 'p2p' && net && !net.isHost) return; // Host runs AI seats transparently
     if (appMode === 'p2p' && net && net.isHost && peerSeatMap.size === 0) return; // Wait for joining peer before AI starts acting
@@ -6468,14 +6510,19 @@ const RELEASE = 'v004';
     const lvl = (seats[cur] && seats[cur].aiLevel) || prefs.aiLevel;
     const expectedEpoch = Number.isInteger(state.controllerEpoch) ? state.controllerEpoch : 0;
     const expectedSeq = Number.isInteger(state.seq) ? state.seq : 0;
-    aiTimer = setTimeout(() => {
+    const runMove = () => {
       aiTimer = null;
+      aiPendingRun = null;
+      setAiWaitingFlag(false);
       if (!state || state.phase === 'finished' || state.currentSeat !== cur) return;
       if ((state.controllerEpoch || 0) !== expectedEpoch || (state.seq || 0) !== expectedSeq) return;
       const vis = Core.getVisibleState(state, cur);
       const act = AI.chooseAction(vis, lvl);
       if (act) applyAndAdvance(act);
-    }, 340);
+    };
+    aiPendingRun = runMove;
+    setAiWaitingFlag(true);
+    aiTimer = setTimeout(runMove, currentAiDelay());
   }
 
   // ---- Undo / Forward (Iron Law: instant vs AI, consent between Humans!) ----
@@ -6805,7 +6852,7 @@ const RELEASE = 'v004';
       hint.className = 'empty-table-hint';
       hint.textContent = state.phase === 'finished'
         ? tr('turnFinished')
-        : tr('turnAttack', { name: seatDisplayName(state.attacker) });
+        : tr('trumpLabel') + ' ' + PC.SUIT_SYMBOLS[state.trumpSuit] + ' · ≤ ' + Core.boutAttackCap(state);
       pairsHost.appendChild(hint);
     } else {
       pairsHost.classList.remove('empty-table');
@@ -7781,7 +7828,7 @@ const RELEASE = 'v004';
 
   async function copyText(text) {
     try {
-      await navigator.clipboard.writeText(text);
+      await copyWithFallback(text);
       showToast(tr('copied'));
     } catch {
       showToast(tr('copyFailed'));
@@ -8098,6 +8145,15 @@ const RELEASE = 'v004';
     const syncFour = val => { prefs.fourColor = val; applyAppearance(); persistPrefs(); renderAll(); };
     document.getElementById('feltSelect').addEventListener('change', e => syncFelt(e.target.value));
     document.getElementById('helpFeltSelect').addEventListener('change', e => syncFelt(e.target.value));
+    const helpSp = document.getElementById('helpAiSpeedSelect');
+    if (helpSp) helpSp.addEventListener('change', e => { prefs.aiSpeed = e.target.value; persistPrefs(); });
+    const feltArea = document.querySelector('.table-felt');
+    if (feltArea) {
+      feltArea.addEventListener('click', e => {
+        if (e.target.closest('button, a, select, input, .player-hand, .round-result')) return;
+        flushPendingPacing();
+      });
+    }
     document.getElementById('fourColorToggle').addEventListener('change', e => syncFour(e.target.checked));
     document.getElementById('helpFourColor').addEventListener('change', e => syncFour(e.target.checked));
     document.querySelectorAll('#helpShellSwatches .shell-swatch').forEach(btn => {
@@ -8279,6 +8335,29 @@ const RELEASE = 'v004';
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
   else boot();
 })();
+
+async function copyWithFallback(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return;
+  } catch {
+    // Clipboard access can be unavailable even on a secure origin.
+  }
+  const active = document.activeElement;
+  const field = document.createElement('textarea');
+  field.readOnly = true;
+  field.value = text;
+  field.style.cssText = 'position:fixed;inset:0 auto auto 0;opacity:0;font-size:16px';
+  (active?.closest('dialog[open]') || document.body).append(field);
+  try {
+    field.focus({ preventScroll: true });
+    field.select();
+    if (!document.execCommand('copy')) throw new Error('Copy unavailable');
+  } finally {
+    field.remove();
+    active?.focus({ preventScroll: true });
+  }
+}
 </script>
 </body>
 </html>

@@ -404,6 +404,8 @@
     if (hfs) hfs.value = prefs.felt;
     if (fc) fc.checked = prefs.fourColor;
     if (hfc) hfc.checked = prefs.fourColor;
+    const sp = document.getElementById('helpAiSpeedSelect');
+    if (sp) sp.value = prefs.aiSpeed || 'normal';
     applyShellTheme();
   }
 
@@ -664,8 +666,32 @@
     return idx >= 0 ? idx : 0;
   }
 
+  let aiPendingRun = null;
+  const AI_SPEED_MS = { slow: 1400, normal: 900, fast: 450 };
+  function currentAiDelay() { return AI_SPEED_MS[prefs.aiSpeed] || AI_SPEED_MS.normal; }
+  function setAiWaitingFlag(waiting) {
+    const felt = document.querySelector('.table-felt');
+    if (!felt) return;
+    if (waiting) felt.dataset.aiWaiting = '1';
+    else delete felt.dataset.aiWaiting;
+  }
+  function flushPendingPacing() {
+    if (aiTimer && aiPendingRun) {
+      const fn = aiPendingRun;
+      clearTimeout(aiTimer);
+      aiTimer = null;
+      aiPendingRun = null;
+      setAiWaitingFlag(false);
+      fn();
+      return true;
+    }
+    return false;
+  }
+
   function scheduleAiIfNeeded() {
     if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+    aiPendingRun = null;
+    setAiWaitingFlag(false);
     if (!state || state.phase === 'finished' || pendingCurtain || isSpectator) return;
     if (appMode === 'p2p' && net && !net.isHost) return; // Host runs AI seats transparently
     if (appMode === 'p2p' && net && net.isHost && peerSeatMap.size === 0) return; // Wait for joining peer before AI starts acting
@@ -674,14 +700,19 @@
     const lvl = (seats[cur] && seats[cur].aiLevel) || prefs.aiLevel;
     const expectedEpoch = Number.isInteger(state.controllerEpoch) ? state.controllerEpoch : 0;
     const expectedSeq = Number.isInteger(state.seq) ? state.seq : 0;
-    aiTimer = setTimeout(() => {
+    const runMove = () => {
       aiTimer = null;
+      aiPendingRun = null;
+      setAiWaitingFlag(false);
       if (!state || state.phase === 'finished' || state.currentSeat !== cur) return;
       if ((state.controllerEpoch || 0) !== expectedEpoch || (state.seq || 0) !== expectedSeq) return;
       const vis = Core.getVisibleState(state, cur);
       const act = AI.chooseAction(vis, lvl);
       if (act) applyAndAdvance(act);
-    }, 340);
+    };
+    aiPendingRun = runMove;
+    setAiWaitingFlag(true);
+    aiTimer = setTimeout(runMove, currentAiDelay());
   }
 
   // ---- Undo / Forward (Iron Law: instant vs AI, consent between Humans!) ----
@@ -1011,7 +1042,7 @@
       hint.className = 'empty-table-hint';
       hint.textContent = state.phase === 'finished'
         ? tr('turnFinished')
-        : tr('turnAttack', { name: seatDisplayName(state.attacker) });
+        : tr('trumpLabel') + ' ' + PC.SUIT_SYMBOLS[state.trumpSuit] + ' · ≤ ' + Core.boutAttackCap(state);
       pairsHost.appendChild(hint);
     } else {
       pairsHost.classList.remove('empty-table');
@@ -1987,7 +2018,7 @@
 
   async function copyText(text) {
     try {
-      await navigator.clipboard.writeText(text);
+      await copyWithFallback(text);
       showToast(tr('copied'));
     } catch {
       showToast(tr('copyFailed'));
@@ -2304,6 +2335,15 @@
     const syncFour = val => { prefs.fourColor = val; applyAppearance(); persistPrefs(); renderAll(); };
     document.getElementById('feltSelect').addEventListener('change', e => syncFelt(e.target.value));
     document.getElementById('helpFeltSelect').addEventListener('change', e => syncFelt(e.target.value));
+    const helpSp = document.getElementById('helpAiSpeedSelect');
+    if (helpSp) helpSp.addEventListener('change', e => { prefs.aiSpeed = e.target.value; persistPrefs(); });
+    const feltArea = document.querySelector('.table-felt');
+    if (feltArea) {
+      feltArea.addEventListener('click', e => {
+        if (e.target.closest('button, a, select, input, .player-hand, .round-result')) return;
+        flushPendingPacing();
+      });
+    }
     document.getElementById('fourColorToggle').addEventListener('change', e => syncFour(e.target.checked));
     document.getElementById('helpFourColor').addEventListener('change', e => syncFour(e.target.checked));
     document.querySelectorAll('#helpShellSwatches .shell-swatch').forEach(btn => {
@@ -2485,3 +2525,26 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
   else boot();
 })();
+
+async function copyWithFallback(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return;
+  } catch {
+    // Clipboard access can be unavailable even on a secure origin.
+  }
+  const active = document.activeElement;
+  const field = document.createElement('textarea');
+  field.readOnly = true;
+  field.value = text;
+  field.style.cssText = 'position:fixed;inset:0 auto auto 0;opacity:0;font-size:16px';
+  (active?.closest('dialog[open]') || document.body).append(field);
+  try {
+    field.focus({ preventScroll: true });
+    field.select();
+    if (!document.execCommand('copy')) throw new Error('Copy unavailable');
+  } finally {
+    field.remove();
+    active?.focus({ preventScroll: true });
+  }
+}

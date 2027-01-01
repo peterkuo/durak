@@ -134,3 +134,11 @@ node tools/publish-app.mjs durak --sync --queue
 - **`R163` 綠絨桌校準護眼主題**：於「？」外觀偏好新增 6 組校準色票（暖米白／柔暖羊皮紙／森霧淺綠／霧石淺灰／松林深墨／胡桃暗木）＋自訂調色盤（依相對亮度自動推導對比 ≥ 7:1），深色模式下右側記牌器／已知明牌／計分板／評估／彈窗全面 token 化（`.dm-cell.unseen` 跟隨 `--surface`，紅心／方塊提亮、黑桃／梅花跟隨 `--ink`），牌桌卡面維持高對比白卡面，偏好持久化於 `durak:state:v1`。
 - **桌機側欄拖拉調寬＋容器響應縮放**：新增 `#paneResizer`（`col-resize`、`300px`～`min(640px, 50vw)`、雙擊還原 `344px`、鍵盤微調、`localStorage` 記憶）；`.pane-side` 啟用 `container-type: inline-size` 並以 `@container side` 同步放大記牌器／計分板／紀錄／評估／工具列。
 - **R100 / R105 / R154 / R115**：將 `#language` 移入「？」頂端（`stability-lint` 0 error / 0 warn）；`[hidden] !important` 限縮 `@media screen`；`#appToast` 預設隱藏並錨定頂部安全區；`.room-input` 補 `flex-shrink: 0`；`test-e2e-edge.mjs` 補 CDP `setDownloadBehavior: deny` 與 R163／連線大廳／側欄調寬斷言。
+
+## 2026-12-29 · wave4 DURAK-P3-001
+
+已修正「主攻指令連續顯示兩次」。Chrome 本機與離線版回測及專案驗證 16 項通過，靜態檢查無新增項目。v005 僅本機預覽，未提交、未發布。
+
+## T5 靜態回測 · v005
+
+已處理 clipboard-missing-execcommand、moreapps-id-nonstandard。Chrome 網頁與離線版、專案測試 16 項及 strict 通過。沿用本機候選，未提交、未發布。
